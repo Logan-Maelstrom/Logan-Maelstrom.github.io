@@ -44,7 +44,7 @@
 <meta name="twitter:image:alt" content="Robotics laboratory backdrop from Logan Maelstrom's portfolio">
 <!--
   ============================================================
-  LOGAN MAELSTROM — PORTFOLIO v7.25
+  LOGAN MAELSTROM — PORTFOLIO v7.27
   House built, paint yours. Edit ONLY the SITE and PROJECTS
   data blocks in the script at the bottom. Search "TODO".
   Formatting, colors and sizing are finished — don't touch them.
@@ -102,10 +102,12 @@ nav{position:fixed;inset:14px 0 auto;z-index:50;pointer-events:none}
 .nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand,.nav-links{pointer-events:auto;border-radius:999px}
 .brand{padding:9px 18px;font-weight:650;font-size:15px;letter-spacing:-.01em;color:var(--ink);
-  transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),
+    -webkit-backdrop-filter .45s ease,backdrop-filter .45s ease}
 .brand:hover{transform:translateY(-1px) scale(1.02);box-shadow:var(--shadow-lift),inset 0 1px 0 rgba(255,255,255,.18)}
 .brand span{color:var(--brass)}
-.nav-links{display:flex;padding:5px}
+.nav-links{display:flex;padding:5px;
+  transition:-webkit-backdrop-filter .45s ease,backdrop-filter .45s ease}
 .nav-links a{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:550;color:var(--ink-2);
   transition:color .3s var(--ease),background .3s var(--ease),transform .3s var(--ease)}
 .nav-links a:hover{color:var(--ink);background:rgba(255,250,240,.12);transform:scale(1.04)}
@@ -703,7 +705,8 @@ header.slideshow::before{opacity:0}
   background:linear-gradient(160deg,var(--glass-2),var(--glass) 55%);
   -webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);
   border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.14);
-  transition:transform .35s var(--ease),color .3s var(--ease),box-shadow .35s var(--ease)}
+  transition:transform .35s var(--ease),color .3s var(--ease),box-shadow .35s var(--ease),
+    -webkit-backdrop-filter .45s ease,backdrop-filter .45s ease}
 .sound-toggle:hover{transform:translateY(-2px) scale(1.03);color:var(--ink);box-shadow:var(--shadow-lift)}
 .sound-toggle .dot{width:7px;height:7px;border-radius:50%;background:var(--leaf);box-shadow:0 0 8px rgba(143,188,138,.8)}
 .sound-toggle[aria-pressed="false"] .dot{background:var(--ink-3);box-shadow:none}
@@ -724,21 +727,51 @@ header.slideshow::before{opacity:0}
 @media(max-width:1100px){.robo-side{width:min(44vw,480px);opacity:.46}}
 @media(max-width:760px){.robo-side{display:none}}
 
-/* ===== v7.24 ===== */
-/* anchor landings clear the fixed nav pills */
-section,header{scroll-margin-top:92px}
-@media(max-width:760px){section,header{scroll-margin-top:132px}}
-/* Contact height/centering reverted to v7.22 original (v7.25) */
+/* ===== v7.26 nav landing + Contact stage =====
+   Old (pre-v7.24) landing restored: a nav tap puts the section top
+   at the viewport top, so the glass pills clip/overlap the section
+   top and the headline sits right under them — no strange gap.
+   (v7.24's 92/132px scroll-margin stacked on the 88px section
+   padding and pushed the eyebrow far below the pills.)
+   Contact gets just enough height to land the same way: contact +
+   footer fill one viewport, content stays top-aligned (no centering,
+   no dragged-down block), and the closing card is pushed to the
+   bottom so the extra room reads as deliberate breathing space. */
+section,header{scroll-margin-top:0}
+#contact{min-height:calc(100svh - 96px);display:flex;flex-direction:column}
+#contact .wrap{flex:1;display:flex;flex-direction:column;width:100%}
+.contact-close{margin-top:auto;padding-top:56px}
+.contact-card{border-radius:var(--radius);padding:22px 22px 18px}
+.contact-card-head{font-size:11.5px;font-weight:650;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--brass-ink);margin-bottom:12px}
+.contact-socials{border-top:0;padding:0}
+.contact-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;
+  padding-top:16px;border-top:1px solid var(--line-2);
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.back-top{display:inline-block;margin-top:20px;font-size:12px;font-weight:620;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);
+  transition:color .3s var(--ease),transform .35s var(--ease)}
+.back-top:hover{color:var(--brass-ink);transform:translateY(-2px)}
+@media print{#contact{min-height:0}.contact-close{display:none}}
 /* During a nav-tab glide, lighten the expensive paint work:
    backdrop blur over large glass areas is the main frame cost.
    Restores the instant the glide ends. */
-body.nav-scrolling .glass,body.nav-scrolling .brand,body.nav-scrolling .nav-links,
+body.nav-scrolling .glass,
 body.nav-scrolling .stat,body.nav-scrolling .facts,body.nav-scrolling .skill,
-body.nav-scrolling .row,body.nav-scrolling .stop,body.nav-scrolling .spec,
-body.nav-scrolling .sound-toggle{
+body.nav-scrolling .row,body.nav-scrolling .stop,body.nav-scrolling .spec{
   -webkit-backdrop-filter:blur(8px) saturate(1.15);backdrop-filter:blur(8px) saturate(1.15)}
+/* v7.27 settle-jolt fix: the gold eyebrow lands BEHIND the glass
+   pills, so snapping their blur 18px->8px during the glide and
+   back at settle made the eyebrow abruptly sharpen/disappear
+   behind the glass. Pills now lighten only to 12px and their
+   backdrop-filter transitions over .45s (see .brand/.nav-links/
+   .sound-toggle), so blur eases down and back with no jolt.
+   The old .reveal duration toggle is gone too — changing
+   transition-duration mid-reveal recalculates progress and jumps. */
+body.nav-scrolling .brand,body.nav-scrolling .nav-links,
+body.nav-scrolling .sound-toggle{
+  -webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25)}
 body.nav-scrolling .hero-slide{transition:none}
-body.nav-scrolling .reveal{transition-duration:.45s}
 </style>
 </head>
 <body>
@@ -835,6 +868,14 @@ body.nav-scrolling .reveal{transition-duration:.45s}
   <div class="sec-head headline"><span class="sec-no mono">5 · Contact</span><h2 id="contact-title"></h2></div>
   <p class="sec-sub todo" id="contact-text"></p>
   <div class="btns" id="contact-links"></div>
+  <div class="contact-close">
+    <div class="contact-card glass">
+      <div class="contact-card-head mono">Elsewhere</div>
+      <div class="facts-links contact-socials" id="contact-socials"></div>
+      <div class="contact-meta mono"><span>ASU Polytechnic · Class of 2028</span><span>Dual citizen · USA + Denmark</span><span>Odense · Summer 2027</span></div>
+    </div>
+    <a class="back-top mono" href="#top">Back to top ↑</a>
+  </div>
 </div></section>
 </main>
 
@@ -932,13 +973,13 @@ const SITE = {
      Events map UI actions to clips — reassign freely. */
   sounds: {
     enabled: true,
-    masterVolume: 0.34,
+    masterVolume: 0.45, /* v7.26: up from .34 — hover peak was ~-28dBFS, inaudible on Mac speakers */
     clips: {
-      hoverClick:    { enabled:true, file:"assets/sounds/hover-click.mp3", volume:0.30 },
-      projectOpen:   { enabled:true, file:"assets/sounds/sound-10.mp3",    volume:0.90 },
-      galleryExpand: { enabled:true, file:"assets/sounds/sound-1.mp3",     volume:0.70 },
-      galleryClose:  { enabled:true, file:"assets/sounds/sound-8.mp3",     volume:0.70 },
-      projectClose:  { enabled:true, file:"assets/sounds/sound-11.mp3",    volume:0.75 },
+      hoverClick:    { enabled:true, file:"assets/sounds/hover-click.mp3", volume:0.34 } /* v7.27: down a hair */,
+      projectOpen:   { enabled:true, file:"assets/sounds/sound-10.mp3",    volume:1.00 } /* v7.27: up a hair */,
+      galleryExpand: { enabled:true, file:"assets/sounds/sound-1.mp3",     volume:0.78 } /* v7.27: up a hair */,
+      galleryClose:  { enabled:true, file:"assets/sounds/sound-8.mp3",     volume:0.78 } /* v7.27: up a hair */,
+      projectClose:  { enabled:true, file:"assets/sounds/sound-11.mp3",    volume:0.83 } /* v7.27: up a hair */,
     },
     events: {
       nav: "hoverClick",          // top tabs + brand
@@ -1145,7 +1186,7 @@ const SOUND_CLIPS={
  "sound-11":"data:audio/mpeg;base64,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RwptHHU3kW6ijyM0FTyv3/GIwgU1zDQjMml9Ix5iVNHjCjEruSNlRREQpPRSTVsf1Vskf9X01QEIgA5heCBioExu/2IdZBj4SspG80PRFvQQBRh4I1kpEliXnujytrfUtbo+/kys7z9q9VXfEK1iqdr7OK1/0knn1MqjsusZqHdfBSPq/kndBd6kp2JVT5y1OrZhkyW7/jdsZqycac9tvigrdNzMzv38/dzMzGavkZnzWan3d18e27lzVbupDqTyKVHnY1Ndiw3IyLDKhY2F/PiUQKhmbGgk/DhadNonCEbHjFBlWAfMo3FYR0Uxza3UrSxZJ1rTFP/7cMTyghKtcvkvbMLCOzRe6e4MYCx2sFM1xNMd//5RxIwWFjmqLyhaygbGsKjmuJVjsWOaab8QgXHLFtfAta0UKrrSrU33+0C1cN61ZQ9deHFZ/9p/ni5pouNRU34vbVf2Fr2ta/kk0kVJPa5XZln8NSXflRpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqoBqM1cbX0EY8vOaoH0agjGBo1M8RkO6nzc7wxDBMdiTbDIatjKgMwsCQSswactFn7eONDNSjltNQ152mrjhYkYNLq/plL/+3LE8gJSeaDszuzCwjSz24G0oUiGPV+ylDHHWtqxI2HS6ZWKmJiYmBkwrDRhZCPTT+qw9X/zH7LEzHqylDRqXX00yl1fE/VmiwqHQOgcGA7DweOBnFf//6hdn//i9UxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMS1A9HNPKzO7QXAAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU="
 };
 const Snd=(()=>{
- let ctx=null,master=null,noiseBuf=null,buffers={},ready={},decoding=false,synthGain=1;
+ let ctx=null,master=null,noiseBuf=null,buffers={},ready={},decoding=false,synthGain=1,unlocked=false;
  let stored=null; try{stored=localStorage.getItem("maelstrom-sound")}catch(e){}
  const SCfg=()=>SITE.sounds||{};
   let enabled=SCfg().enabled===false?false:(stored!==null?stored==="on":!reduced);
@@ -1157,13 +1198,17 @@ const Snd=(()=>{
    if(!ctx){
      const AC=window.AudioContext||window.webkitAudioContext;
      if(!AC)return null;
-     ctx=new AC(); master=ctx.createGain(); master.gain.value=(SCfg().masterVolume??.34);
+     ctx=new AC(); master=ctx.createGain(); master.gain.value=(SCfg().masterVolume??.45);
      master.connect(ctx.destination);
      noiseBuf=ctx.createBuffer(1,ctx.sampleRate*1.2,ctx.sampleRate);
      const d=noiseBuf.getChannelData(0);
      for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
    }
-   if(ctx.state!=="running"){try{await ctx.resume()}catch(e){}}
+   if(ctx.state!=="running"){try{await ctx.resume()}catch(e){}
+     if(ctx.state!=="running"){ /* Safari: resume can resolve before state flips */
+       await Promise.race([new Promise(r=>ctx.addEventListener("statechange",r,{once:true})),
+         new Promise(r=>setTimeout(r,150))]);
+       if(ctx.state!=="running"){try{await ctx.resume()}catch(e){}}}}
    try{const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();
      s.buffer=b;s.connect(ctx.destination);s.start(0)}catch(e){}
     if(!decoding){decoding=true;
@@ -1174,27 +1219,34 @@ const Snd=(()=>{
         const src=isDefault&&SOUND_CLIPS[legacy[name]]?SOUND_CLIPS[legacy[name]]:cfg.file;
         if(!src)continue;
         buffers[name]=(async()=>{
-          let ab;
-          if(src.startsWith("data:")){ /* manual base64: fetch(data:) is unreliable in Safari */
-            const bin=atob(src.split(",")[1]),u=new Uint8Array(bin.length);
-            for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-            ab=u.buffer;
-          }else ab=await (await fetch(src)).arrayBuffer();
-          return await new Promise(res=>{ /* callback form: Safari-safe decode */
+          const decode=ab=>new Promise(res=>{ /* callback form: Safari-safe decode */
             try{const p=ctx.decodeAudioData(ab,b=>res(b),()=>res(null));
               if(p&&p.catch)p.catch(()=>res(null));}catch(e){res(null)}});
+          const load=async(u)=>{
+            if(u.startsWith("data:")){ /* manual base64: fetch(data:) is unreliable in Safari */
+              const bin=atob(u.split(",")[1]),a=new Uint8Array(bin.length);
+              for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+              return decode(a.buffer);
+            }
+            return decode(await (await fetch(u)).arrayBuffer());
+          };
+          let buf=await load(src).catch(()=>null);
+          if(!buf&&cfg.file&&cfg.file!==src)buf=await load(cfg.file).catch(()=>null);
+          return buf;
         })().catch(()=>null);
         buffers[name].then(b=>{if(b)ready[name]=b});
      }}
    return ctx;
  }
  /* unlock on first interaction anywhere */
- const unlock=()=>{ensure()};
- addEventListener("pointerdown",unlock,{passive:true});
+ const unlock=()=>{unlocked=true;ensure()};
+ ["pointerdown","mousedown","touchend"].forEach(ev=>
+   addEventListener(ev,unlock,{passive:true,capture:true}));
  addEventListener("keydown",unlock);
   async function clip(name,gain){
     const cfg=(SCfg().clips||{})[name];
     if(!enabled||(cfg&&cfg.enabled===false))return;
+    if(!ctx&&!unlocked)return; /* hover before first click: don't create a suspended ctx (Safari) */
     if(gain===undefined)gain=cfg?cfg.volume??.7:.7;
    /* fast path: cached buffer plays immediately, overlapping
       retriggers allowed at any user speed, no throttle */
@@ -1202,7 +1254,9 @@ const Snd=(()=>{
      const src=ctx.createBufferSource(),g=ctx.createGain();
      src.buffer=ready[name]; g.gain.value=gain;
      src.connect(g); g.connect(master); src.start(); return;}
-   const c=await ensure(); if(!c||c.state!=="running")return;
+   const c=await ensure(); if(!c)return;
+   if(c.state!=="running"){try{await c.resume()}catch(e){}}
+   if(c.state!=="running")return;
    const buf=ready[name]||await Promise.race([buffers[name],
      new Promise(r=>setTimeout(()=>r(null),600))]);
    if(!buf||!enabled)return;
@@ -1247,7 +1301,10 @@ const Snd=(()=>{
   async function synth(name){
     const cfg=(SCfg().synth||{})[name];
     if(!enabled||(cfg&&cfg.enabled===false)||!SYNTH[name])return;
-    const c=await ensure(); if(!c||c.state!=="running")return;
+    if(!ctx&&!unlocked)return;
+    const c=await ensure(); if(!c)return;
+    if(c.state!=="running"){try{await c.resume()}catch(e){}}
+    if(c.state!=="running")return;
     synthGain=cfg?cfg.volume??1:1; SYNTH[name](c);
   }
   const evClip=ev=>clip(((SCfg().events||{})[ev])||ev);
@@ -1259,9 +1316,9 @@ const Snd=(()=>{
  });
  /* nav tabs + brand = hover click (recording 2 sound 1) */
  document.addEventListener("click",e=>{
-   if(e.target.closest(".nav-links a,.brand"))evClip("nav");
+   if(e.target.closest(".nav-links a,.brand,.back-top"))evClip("nav");
    else if(e.target.closest("a[download]"))synth("sageChime");
-   else if(e.target.closest(".fact-link[href],#contact-links a"))
+   else if(e.target.closest(".fact-link[href],#contact-links a,#contact-socials a"))
      synth("woodNotch");
  });
  /* skills expand (hover/focus) = Brass detent, very soft, throttled.
@@ -1427,6 +1484,9 @@ $("#contact-text").textContent=SITE.contactText;
 $("#contact-links").innerHTML=
   `<a class="btn btn-p" href="mailto:${SITE.email}">Email me</a>`+resumeBtn("btn-g")+
   (SITE.socials||[]).filter(soc=>soc.url).map(soc=>`<a class="btn btn-g" href="${soc.url}" target="_blank" rel="noopener">${soc.label} ↗</a>`).join("");
+$("#contact-socials").innerHTML=(SITE.socials||[]).map(soc=>soc.url
+  ?`<a class="fact-link" href="${soc.url}" target="_blank" rel="noopener">${soc.label} · ${soc.handle} <span class="ext">↗</span></a>`
+  :`<span class="fact-link todo-link" title="Add the URL in SITE.socials">${soc.label} · ${soc.handle} ↗</span>`).join("");
 $("#footer-left").textContent="© "+new Date().getFullYear()+" "+SITE.name+" — robotics engineering portfolio";
 
 const cat=$("#catalogue");
@@ -1571,7 +1631,10 @@ addEventListener("resize",psSyncThumb);
 (function(){
   const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let anim=null;
-  const navOffset=()=>innerWidth<=760?124:84;
+  /* v7.26: 0 = old landing, pills clip over the section top and the
+     headline sits right under them (mobile + desktop). The 88px
+     section padding already puts the eyebrow/headline in place. */
+  const navOffset=()=>0;
   function cancel(){if(anim){cancelAnimationFrame(anim);anim=null;
     document.body.classList.remove("nav-scrolling");
     document.documentElement.style.scrollBehavior="";}}
@@ -1593,7 +1656,7 @@ addEventListener("resize",psSyncThumb);
     };
     anim=requestAnimationFrame(step);
   }
-  document.querySelectorAll('.nav-links a[href^="#"],.brand[href^="#"]').forEach(a=>{
+  document.querySelectorAll('.nav-links a[href^="#"],.brand[href^="#"],.back-top[href^="#"]').forEach(a=>{
     a.addEventListener("click",e=>{
       const id=a.getAttribute("href").slice(1);
       const el=id==="top"?document.body:document.getElementById(id);
