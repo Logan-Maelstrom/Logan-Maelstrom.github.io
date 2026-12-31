@@ -2,12 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>Logan Maelstrom — Robotics Engineering</title>
 <meta name="description" content="Robotics engineering portfolio of Logan Maelstrom, ASU Polytechnic Class of 2028. Dual USA + Danish citizen, in Odense summer 2027.">
 <link rel="canonical" href="https://logan-maelstrom.github.io/">
 <meta name="author" content="Logan Maelstrom">
 <meta name="theme-color" content="#161412">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo-black.png">
 <!-- Social share cards. TODO Logan: og:image currently points at a
@@ -27,7 +31,7 @@
 <meta name="twitter:image:alt" content="Robotics laboratory backdrop from Logan Maelstrom's portfolio">
 <!--
   ============================================================
-  LOGAN MAELSTROM — PORTFOLIO v7.22
+  LOGAN MAELSTROM — PORTFOLIO v7.23
   House built, paint yours. Edit ONLY the SITE and PROJECTS
   data blocks in the script at the bottom. Search "TODO".
   Formatting, colors and sizing are finished — don't touch them.
@@ -52,8 +56,8 @@
   --ease:cubic-bezier(.22,.9,.24,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{color:var(--ink);
+html{scroll-behavior:smooth;background:#161412;color-scheme:dark}
+body{color:var(--ink);background-color:#161412;
   background:
     radial-gradient(1100px 620px at 85% -5%,rgba(166,124,82,.20),transparent 60%),
     radial-gradient(900px 560px at -10% 32%,rgba(74,107,79,.16),transparent 60%),
@@ -205,10 +209,11 @@ section>.wrap{z-index:1}
 .section-photo img{width:100%;height:100%;object-fit:cover}
 .section-photo::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(18,16,14,.34),rgba(18,16,14,.78) 82%,var(--stone))}
-/* numbered tab headers — Skills / Work / Path consistent */
+/* numbered pill headers (legacy style, kept for any added section) */
 .sec-head .sec-no{flex:none;line-height:1;border:1px solid rgba(201,161,92,.35);border-radius:999px;padding:7px 13px;
   background:rgba(255,250,240,.05);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-/* headline sections — About / Contact distinct, not tab-like */
+/* headline sections — ALL FIVE uniform (v7.23): gold eyebrow
+   number + name with bar, big bold white headline below */
 .sec-head.headline{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:20px}
 .sec-head.headline .sec-no{border:0;background:none;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;
   display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
@@ -286,7 +291,10 @@ section>.wrap{z-index:1}
 @media(max-width:560px){.timeline{grid-template-columns:1fr}}
 
 /* contact / footer */
-#contact{background:radial-gradient(820px 440px at 50% 120%,rgba(110,74,47,.24),transparent 65%)}
+#contact{background:radial-gradient(820px 440px at 50% 120%,rgba(110,74,47,.24),transparent 65%);
+  /* v7.23: full-viewport closing stage so mobile nav landing is
+     clean — page can scroll Contact to the top, no Roadmap bleed */
+  min-height:100vh;min-height:100svh;padding-bottom:120px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:620;font-size:15.5px;
   transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .45s var(--ease),border-color .45s var(--ease)}
@@ -780,19 +788,19 @@ header.slideshow::before{opacity:0}
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <div class="sec-head"><span class="sec-no mono">2</span><h2>Experience</h2></div>
+  <div class="sec-head headline"><span class="sec-no mono">2 · Experience</span><h2 id="skills-title"></h2></div>
   <p class="sec-sub todo" id="skills-sub"></p>
   <div class="skills" id="skills-grid"></div>
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="sec-head"><span class="sec-no mono">3</span><h2>Projects</h2></div>
+  <div class="sec-head headline"><span class="sec-no mono">3 · Projects</span><h2 id="work-title"></h2></div>
   <p class="sec-sub todo" id="work-sub"></p>
   <div id="catalogue"></div>
 </div></section>
 
 <section id="roadmap"><div class="wrap">
-  <div class="sec-head"><span class="sec-no mono">4</span><h2>Roadmap</h2></div>
+  <div class="sec-head headline"><span class="sec-no mono">4 · Roadmap</span><h2 id="roadmap-title"></h2></div>
   <p class="sec-sub todo" id="timeline-sub"></p>
   <div class="roadmap-stage"><div class="timeline" id="timeline-list" tabindex="0" aria-label="Roadmap milestones, scroll horizontally"></div><div class="roadmap-bar" id="roadmap-bar" role="slider" tabindex="0" aria-label="Roadmap position — drag to navigate milestones" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="roadmap-thumb"></i></div></div>
 </div></section>
@@ -962,6 +970,7 @@ const SITE = {
     {label:"YouTube", handle:"TODO — your channel", url:""},   // TODO: paste channel URL
     {label:"LinkedIn",handle:"TODO — your profile", url:""},   // TODO: paste profile URL
   ],
+  skillsTitle: "TODO — your experience headline",
   skillsSub: "TODO Logan: one honest line about your levels — working vs learning, your calibration.",
   // Six skill cards. Rename, rewrite, re-tag freely; copy a block to add one.
   skills: [
@@ -972,7 +981,9 @@ const SITE = {
     {title:"TODO — Skill area 5", blurb:"TODO: one honest sentence. (Prompt: robotics coursework?)", tags:["TODO","TODO","TODO"]},
     {title:"TODO — Skill area 6", blurb:"TODO: one honest sentence. (Prompt: prototyping & process?)", tags:["TODO","TODO","TODO"]},
   ],
+  workTitle: "TODO — your projects headline",
   workSub: "TODO Logan: one line introducing your projects — hand-picked, documented, honest. Your words.",
+  roadmapTitle: "TODO — your roadmap headline",
   timelineSub: "TODO: one line — where this is going.",
   // ROADMAP milestones, chronological, horizontally scrollable.
   // Copy a block to add one. Set current:true on the ONE milestone
@@ -1359,6 +1370,7 @@ $("#facts").innerHTML=SITE.facts.map(([k,v])=>`<li>${k}<span>${v}</span></li>`).
 $("#facts-links").innerHTML=(SITE.socials||[]).map(soc=>soc.url
   ?`<a class="fact-link" href="${soc.url}" target="_blank" rel="noopener">${soc.label} · ${soc.handle} <span class="ext">↗</span></a>`
   :`<span class="fact-link todo-link" title="Add the URL in SITE.socials">${soc.label} · ${soc.handle} ↗</span>`).join("");
+$("#skills-title").textContent=SITE.skillsTitle||"Experience";
 $("#skills-sub").textContent=SITE.skillsSub;
 $("#skills-grid").innerHTML=SITE.skills.map((s,i)=>`
   <article class="skill reveal" tabindex="0">
@@ -1366,7 +1378,9 @@ $("#skills-grid").innerHTML=SITE.skills.map((s,i)=>`
     <h3>${s.title}</h3><p class="todo">${s.blurb}</p>
     <div class="tags">${s.tags.map((t,j)=>`<span class="tag${j===0?" hot":""}">${t}</span>`).join("")}</div>
   </article>`).join("");
+$("#work-title").textContent=SITE.workTitle||"Projects";
 $("#work-sub").textContent=SITE.workSub;
+$("#roadmap-title").textContent=SITE.roadmapTitle||"Roadmap";
 $("#timeline-sub").textContent=SITE.timelineSub;
 $("#timeline-list").innerHTML=SITE.timeline.map(m=>{
   const o=Array.isArray(m)?{date:m[0],title:m[1],text:m[2]}:m;
