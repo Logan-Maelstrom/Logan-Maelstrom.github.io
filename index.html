@@ -9,6 +9,11 @@
 <link rel="canonical" href="https://logan-maelstrom.github.io/">
 <meta name="author" content="Logan Maelstrom">
 <meta name="theme-color" content="#161412">
+<!-- v7.28: preload the FIRST hero slide so it paints over the dark
+     slate first-paint ASAP (no walnut ghost-flash). If you replace
+     SITE.heroSlides[0], update this href to match — or delete this
+     line; the slideshow still works, just starts a touch later. -->
+<link rel="preload" as="image" href="assets/backdrops/sample-1.webp" fetchpriority="high">
 <script>
 /* v7.24: refresh always lands at the top. A leftover #about hash
    (from a nav tap) + browser scroll restoration used to drop a
@@ -44,7 +49,7 @@
 <meta name="twitter:image:alt" content="Robotics laboratory backdrop from Logan Maelstrom's portfolio">
 <!--
   ============================================================
-  LOGAN MAELSTROM — PORTFOLIO v7.27
+  LOGAN MAELSTROM — PORTFOLIO v7.32
   House built, paint yours. Edit ONLY the SITE and PROJECTS
   data blocks in the script at the bottom. Search "TODO".
   Formatting, colors and sizing are finished — don't touch them.
@@ -62,7 +67,13 @@
   --walnut:#6e4a2f; --oak:#a67c52; --brass:#c9a15c; --brass-ink:#e2c184;
   --leaf:#8fbc8a; --leaf-deep:#4a6b4f; --alu:#c8ccd0;
   --axis-x:#d96a5a; --axis-y:#7fb069; --axis-z:#6a9fd8;
-  --glass:rgba(255,250,240,.055); --glass-2:rgba(255,250,240,.09);
+  /* Liquid Glass knobs (v7.28): these defaults ARE the exact v7.27
+     look. SITE.glass in the data block overrides the two numbers;
+     every glass surface below derives from them (offsets/ratios
+     preserved, so distinct v7.27 values stay distinct). */
+  --glass-blur:18px; --glass-opacity:.09;
+  --glass:rgba(255,250,240,calc(var(--glass-opacity)*.6111111111)); /* .055 at default */
+  --glass-2:rgba(255,250,240,var(--glass-opacity)); /* .09 at default */
   --radius:20px; --max:1120px;
   --shadow:0 1px 2px rgba(0,0,0,.35),0 18px 40px -18px rgba(0,0,0,.65);
   --shadow-lift:0 4px 8px rgba(0,0,0,.4),0 36px 64px -20px rgba(0,0,0,.8),0 0 0 1px rgba(201,161,92,.18);
@@ -89,7 +100,7 @@ img{display:block;max-width:100%}
 /* frosted liquid glass — translucency + edge light, no shine animation */
 .glass,.brand,.nav-links,.stat,.facts,.skill,.row,.stop,.spec{
   background:linear-gradient(160deg,var(--glass-2),var(--glass) 55%);
-  -webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.35);backdrop-filter:blur(var(--glass-blur)) saturate(1.35);
   border:1px solid var(--line);
   box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.14)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -173,7 +184,7 @@ h1 em{font-style:normal;color:var(--brass)}
 .pitch{color:var(--ink-2);max-width:640px;margin-top:14px;font-size:17.5px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
 .meta span{font-size:13.5px;font-weight:550;color:var(--ink-2);border:1px solid var(--line);
-  background:rgba(255,250,240,.05);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  background:rgba(255,250,240,calc(var(--glass-opacity)*.5555555556));-webkit-backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 6px)));backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 6px)));
   border-radius:999px;padding:7px 14px;transition:transform .4s var(--ease),border-color .4s var(--ease)}
 .meta span:hover{transform:translateY(-2px) scale(1.03);border-color:rgba(201,161,92,.45)}
 .meta b{color:var(--ink);font-weight:650}
@@ -188,7 +199,7 @@ h1 em{font-style:normal;color:var(--brass)}
 /* glass overlay chips on imported images */
 .caption-chip{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);z-index:2;
   background:rgba(22,20,18,.52);color:#f3efe6;
-  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 2px))) saturate(1.4);backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 2px))) saturate(1.4);
   border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:9px 15px;
   box-shadow:0 10px 28px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22);
   font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
@@ -226,7 +237,7 @@ section>.wrap{z-index:1}
   background:linear-gradient(180deg,rgba(18,16,14,.34),rgba(18,16,14,.78) 82%,var(--stone))}
 /* numbered pill headers (legacy style, kept for any added section) */
 .sec-head .sec-no{flex:none;line-height:1;border:1px solid rgba(201,161,92,.35);border-radius:999px;padding:7px 13px;
-  background:rgba(255,250,240,.05);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  background:rgba(255,250,240,calc(var(--glass-opacity)*.5555555556));-webkit-backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 8px)));backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 8px)))}
 /* headline sections — ALL FIVE uniform (v7.23): gold eyebrow
    number + name with bar, big bold white headline below */
 .sec-head.headline{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:20px}
@@ -278,7 +289,7 @@ section>.wrap{z-index:1}
 .row:hover .thumb img{transform:scale(1.055)}
 .thumb .status-chip{position:absolute;left:14px;bottom:14px;z-index:2;
   background:rgba(22,20,18,.52);color:#f3efe6;
-  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 2px))) saturate(1.4);backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 2px))) saturate(1.4);
   border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;
   box-shadow:0 10px 28px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22);
   font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:none}
@@ -312,8 +323,8 @@ section>.wrap{z-index:1}
   transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .45s var(--ease),border-color .45s var(--ease)}
 .btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:var(--shadow-lift)}
 .btn-p{background:linear-gradient(160deg,#dcb877,var(--brass));color:#211806;box-shadow:var(--shadow)}
-.btn-g{background:rgba(255,250,240,.06);color:var(--ink);border:1px solid var(--line);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn-g{background:rgba(255,250,240,calc(var(--glass-opacity)*.6666666667));color:var(--ink);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 4px)));backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 4px)))}
 .btn-g:hover{border-color:rgba(201,161,92,.5)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 header.hero-centered .hero-actions{justify-content:center}
@@ -351,12 +362,12 @@ footer::after{content:"";position:absolute;top:-4px;left:50%;transform:translate
 .gallery figcaption{position:absolute;left:12px;bottom:12px;right:12px;
   background:rgba(22,20,18,.52);color:#f3efe6;border:1px solid rgba(255,255,255,.2);
   border-radius:11px;padding:8px 13px;font-size:12px;
-  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 2px))) saturate(1.4);backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 2px))) saturate(1.4);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 .close{position:sticky;top:16px;float:right;margin:16px 16px 0 0;z-index:3;
   width:40px;height:40px;border-radius:50%;border:1px solid var(--line);cursor:pointer;
   background:rgba(22,20,18,.55);color:var(--ink);font-size:17px;
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 4px)));backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 4px)));
   transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 .close:hover{transform:scale(1.1) rotate(90deg);box-shadow:var(--shadow-lift)}
 @media(max-width:640px){.sheet-body{padding:28px 24px 36px}.gallery{grid-template-columns:1fr}}
@@ -497,7 +508,7 @@ footer::after{content:"";position:absolute;top:-4px;left:50%;transform:translate
 .gallery .expand{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;color:#f3efe6;font-size:14px;
   background:rgba(22,20,18,.52);border:1px solid rgba(255,255,255,.25);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 6px)));backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 6px)));
   opacity:0;transform:scale(.8);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .gallery figure:hover .expand,.gallery figure:focus-visible .expand{opacity:1;transform:scale(1)}
 .gallery-empty{border:1.5px dashed var(--line);border-radius:18px;padding:22px;color:var(--ink-3);
@@ -547,7 +558,7 @@ header.hero-centered .meta,header.hero-centered .robo-strip{justify-content:cent
 /* 5 project overlay rebuilt: no native dialog/scrollbar artifacts */
 body.ps-locked{overflow:hidden}
 .ps-overlay{position:fixed;inset:0;z-index:110;background:rgba(10,9,8,.62);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 8px)));backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 8px)));
   opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
 .ps-overlay.open{opacity:1;pointer-events:auto}
 .ps-overlay.closing{opacity:0;transition-duration:.32s}
@@ -696,6 +707,20 @@ header.slideshow::before{opacity:0}
 .hero-slides::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(22,20,18,.34),rgba(22,20,18,.52) 62%,rgba(22,20,18,.88))}
 @media print{.hero-slides{display:none!important}}
+/* ===== v7.28 first paint: no walnut ghost-flash =====
+   The header starts .slides-pending (in the HTML below): walnut
+   slats + leaf shadows hidden, solid slate #161412 behind the
+   hero gradient, until the first slide is ready — slides then
+   fade in over slate. If the fallback wins instead (empty
+   heroSlides, every slide fails, or an 8s load timeout), JS
+   removes .slides-pending and the walnut fades in as before.
+   Nothing else about the slideshow changes. */
+header.slides-pending{background-color:#161412}
+header.slides-pending::before{opacity:0}
+header.slides-pending::after{opacity:0}
+header::after{transition:opacity .6s var(--ease)}
+.hero-slides{background-color:#161412}
+@media print{header.slides-pending::before{opacity:1}}
 /* Roadmap mobile: native finger scroll, no pointer-capture fight */
 .timeline{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 
@@ -703,7 +728,7 @@ header.slideshow::before{opacity:0}
   display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;
   font:550 13px/1 inherit;color:var(--ink-2);cursor:pointer;
   background:linear-gradient(160deg,var(--glass-2),var(--glass) 55%);
-  -webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.35);backdrop-filter:blur(var(--glass-blur)) saturate(1.35);
   border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.14);
   transition:transform .35s var(--ease),color .3s var(--ease),box-shadow .35s var(--ease),
     -webkit-backdrop-filter .45s ease,backdrop-filter .45s ease}
@@ -759,7 +784,7 @@ section,header{scroll-margin-top:0}
 body.nav-scrolling .glass,
 body.nav-scrolling .stat,body.nav-scrolling .facts,body.nav-scrolling .skill,
 body.nav-scrolling .row,body.nav-scrolling .stop,body.nav-scrolling .spec{
-  -webkit-backdrop-filter:blur(8px) saturate(1.15);backdrop-filter:blur(8px) saturate(1.15)}
+  -webkit-backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 10px))) saturate(1.15);backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 10px))) saturate(1.15)}
 /* v7.27 settle-jolt fix: the gold eyebrow lands BEHIND the glass
    pills, so snapping their blur 18px->8px during the glide and
    back at settle made the eyebrow abruptly sharpen/disappear
@@ -770,8 +795,305 @@ body.nav-scrolling .row,body.nav-scrolling .stop,body.nav-scrolling .spec{
    transition-duration mid-reveal recalculates progress and jumps. */
 body.nav-scrolling .brand,body.nav-scrolling .nav-links,
 body.nav-scrolling .sound-toggle{
-  -webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25)}
+  -webkit-backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 6px))) saturate(1.25);backdrop-filter:blur(max(0px,calc(var(--glass-blur) - 6px))) saturate(1.25)}
 body.nav-scrolling .hero-slide{transition:none}
+
+/* ===== v7.28 redo: roadmap road, projects columns, contact logo ===== */
+/* Projects: condensed cards, editable column count (SITE.projectColumns) */
+#catalogue{display:grid;grid-template-columns:repeat(var(--project-columns,2),minmax(0,1fr));gap:16px;align-items:stretch}
+#catalogue .row{display:flex;flex-direction:column;margin:0;height:100%}
+#catalogue .thumb{min-height:168px;flex:0 0 168px}
+#catalogue .row .body{padding:24px 26px 26px;flex:1}
+#catalogue .row h3{font-size:clamp(21px,2.2vw,26px)}
+#catalogue .row .tagline{font-size:15px}
+#catalogue .row .specs{padding-top:18px}
+.folder-chip{display:inline-flex;align-self:flex-start;margin-bottom:10px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line-2);color:var(--ink-3);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:760px){#catalogue{grid-template-columns:1fr}#catalogue .thumb{min-height:190px;flex-basis:190px}}
+
+/* Roadmap: coverflow kept, taller stage, arched road with markers.
+   Earthy palette only — sage / brass / clay / river-slate. */
+.roadmap-stage{position:relative}
+.timeline{gap:22px;padding:30px calc(50vw - min(150px,36vw)) 18px;
+  background:
+   repeating-linear-gradient(90deg,rgba(243,239,230,.55) 0 34px,transparent 34px 68px) left bottom 47px/100% 3px repeat-x local,
+   radial-gradient(120% 150px at 50% calc(100% + 62px),transparent 58%,rgba(20,17,14,.88) 59%,rgba(38,33,27,.96) 72%,transparent 73%) left bottom/100% 118px no-repeat local;
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.timeline .stop{flex:0 0 min(300px,72vw);min-height:392px;padding:0;background:none;border:0;
+  box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  display:flex;flex-direction:column;align-items:center;cursor:pointer;text-align:left}
+.timeline .stop::before,.timeline .stop::after{display:none!important}
+.stop-card{width:100%;flex:0 0 252px;border-radius:22px;padding:22px 22px 20px;position:relative;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s var(--ease)}
+.timeline .stop:nth-child(even) .stop-card{margin-top:26px;flex-basis:226px}
+.timeline .stop:hover .stop-card,.timeline .stop:focus-visible .stop-card{transform:translateY(-5px);box-shadow:var(--shadow-lift);border-color:rgba(201,161,92,.5)}
+.timeline .stop:focus-visible{outline:none}
+.stop-date{display:inline-block;padding:5px 12px;border-radius:999px;margin:-34px 0 12px;
+  background:linear-gradient(160deg,rgba(201,161,92,.92),rgba(154,116,62,.92));color:#211a10;
+  font-size:11.5px;font-weight:720;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 10px 24px -10px rgba(0,0,0,.65)}
+.stop:nth-child(4n+1) .stop-date{background:linear-gradient(160deg,#9db98f,#6f8a62);color:#172114}
+.stop:nth-child(4n+2) .stop-date{background:linear-gradient(160deg,#d8b978,#a67c44);color:#241a0d}
+.stop:nth-child(4n+3) .stop-date{background:linear-gradient(160deg,#c58a68,#96604a);color:#27160f}
+.stop:nth-child(4n) .stop-date{background:linear-gradient(160deg,#93a7b4,#647b8a);color:#141d22}
+.stop-kind{font-size:11px;font-weight:680;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-ink)}
+.stop-card h3{font-size:19px;line-height:1.22;margin:8px 0 8px}
+.stop-card p{font-size:14.5px;color:var(--ink-2)}
+.stop-open{position:absolute;left:22px;bottom:18px;font-size:13px;font-weight:640;color:var(--brass-ink)}
+.stop-stem{width:2px;flex:1;min-height:34px;background:linear-gradient(180deg,rgba(201,161,92,.75),rgba(201,161,92,.25))}
+.stop-marker{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;position:relative;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#4a4236,#241f19 72%);border:2px solid rgba(201,161,92,.75);
+  color:#e8cf9c;font-size:17px;box-shadow:0 14px 30px -12px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.18)}
+.stop:nth-child(4n+1) .stop-marker{border-color:rgba(157,185,143,.85);color:#cfe6cb}
+.stop:nth-child(4n+3) .stop-marker{border-color:rgba(197,138,104,.85);color:#f0cdb8}
+.stop:nth-child(4n) .stop-marker{border-color:rgba(147,167,180,.85);color:#d5e2ea}
+.stop.current .stop-marker{border-color:#a8d3a2;box-shadow:0 0 0 6px rgba(127,176,105,.18),0 14px 30px -12px rgba(0,0,0,.75)}
+.stop.current .stop-card{border-color:rgba(127,176,105,.55)}
+@media(max-width:760px){
+ .timeline{gap:16px;padding:28px calc(50vw - 36vw) 16px}
+ .timeline .stop{flex-basis:72vw;min-height:368px}
+ .stop-card{flex-basis:238px;padding:20px}
+ .timeline .stop:nth-child(even) .stop-card{margin-top:20px;flex-basis:218px}
+}
+/* Roadmap detail overlay */
+.rm-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;
+  background:rgba(16,14,12,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.rm-overlay.open{opacity:1;pointer-events:auto}
+.rm-card{width:min(620px,94vw);max-height:86svh;overflow:auto;border-radius:26px;padding:34px;position:relative;
+  transform:translateY(18px) scale(.98);transition:transform .45s var(--ease)}
+.rm-overlay.open .rm-card{transform:none}
+.rm-card h3{font-size:clamp(26px,4vw,36px);line-height:1.12;letter-spacing:-.025em;margin:10px 0 14px}
+.rm-card p{color:var(--ink-2);font-size:16px;margin-bottom:14px}
+.rm-close{position:absolute;top:16px;right:16px}
+@media(prefers-reduced-motion:reduce){.rm-overlay,.rm-card{transition:none}}
+@media print{.rm-overlay{display:none!important}}
+
+/* Contact (v7.31): logo larger + dead center, links centered
+   above it. No drop-shadow (its edge ringing read as faint white
+   markings on mobile). Clean asset: exact raw geometry, pure-
+   black RGB everywhere — the old file's transparent pixels were
+   white, which downscaling blended into a pale halo. */
+#contact-links{justify-content:center}
+.contact-logo{display:block;width:180px;height:auto;margin:38px auto 6px;opacity:.88}
+@media(max-width:760px){.contact-logo{width:152px;margin-top:30px}}
+@media print{.contact-logo{display:none}}
+
+/* ===== v7.28 Helix graft (Roadmap variant G, polished engine) =====
+   Car metaphor: you stay centered, the road + landmarks travel.
+   - Boxes spiral on a helix (past floats up = relief, future sits
+     lower/heavier, center faces you flat + largest).
+   - Markers are ANCHORED to the road: JS sets each marker's Y from
+     the road curve every frame, so a marker can never float off
+     the road while navigating. Only the box + stem float.
+   - Stem ends exactly at the box's bottom edge and sits UNDER it
+     (z-index), so the box overlays the stem completely — no
+     clipping line ever shows inside/through the box.
+   - Center marker: small, subtle Liquid Glass dot fixed in the
+     middle of the road, overlaying whichever marker snaps to it.
+     Frosted level follows SITE.glass (--glass-blur/--glass-opacity)
+     like every other glass surface. No label — it insinuates. */
+.roadmap-stage{--rm-h:600px;--rm-road-center:96px;position:relative}
+.roadmap-road{position:absolute;left:0;right:0;bottom:22px;width:100%;height:190px;
+  pointer-events:none;z-index:0}
+.roadmap-center-dot{position:absolute;left:50%;bottom:calc(22px + var(--rm-road-center));
+  transform:translate(-50%,50%);z-index:6;pointer-events:none;
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(160deg,var(--glass-2),var(--glass) 55%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.35);
+  backdrop-filter:blur(var(--glass-blur)) saturate(1.35);
+  border:1px solid rgba(255,250,240,.28);
+  box-shadow:0 8px 22px -8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22)}
+.roadmap-center-dot i{width:6px;height:6px;border-radius:50%;
+  background:rgba(236,211,160,.85);box-shadow:0 0 8px rgba(236,211,160,.55)}
+.timeline{position:relative;z-index:2;height:var(--rm-h);gap:14px;
+  padding:0 calc(50vw - min(112px,29vw));background:none;
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.timeline .stop{flex:0 0 min(224px,58vw);height:var(--rm-h);min-height:0;
+  position:relative;display:block;transition:none;overflow:visible}
+.timeline .stop:hover{transform:none;box-shadow:none}
+.stop-card-wrap{position:absolute;left:0;right:0;top:8px;height:202px;z-index:2;
+  transform-origin:50% 50%;transform-style:preserve-3d;will-change:transform,opacity}
+.stop-card{width:100%;height:100%;flex:none;margin:0!important;padding:18px 18px 16px;
+  border-radius:20px;position:relative;z-index:2;overflow:hidden}
+.timeline .stop:nth-child(even) .stop-card{margin-top:0;flex-basis:auto}
+.timeline .stop:hover .stop-card,.timeline .stop:focus-visible .stop-card{
+  transform:none;box-shadow:var(--shadow-lift);border-color:rgba(201,161,92,.55)}
+.stop-date{margin:0 0 10px}
+.stop-card h3{font-size:17.5px;margin:6px 0 6px}
+.stop-card p{font-size:13.5px;line-height:1.5}
+.stop-open{left:18px;bottom:14px;font-size:12.5px}
+.stop-stem{position:absolute;left:50%;width:2px;min-height:0;flex:none;z-index:0;
+  transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(180deg,rgba(201,161,92,.65),rgba(201,161,92,.28))}
+.stop-marker{position:absolute;left:50%;width:42px;height:42px;flex:none;z-index:3;
+  transform:translateX(-50%);will-change:top,opacity}
+/* pulsing green LIVE current — gentle aura like the sound pill */
+@keyframes rm-live-pulse{0%{box-shadow:0 0 0 0 rgba(143,188,138,.45),0 0 20px rgba(143,188,138,.35)}
+  55%{box-shadow:0 0 0 15px rgba(143,188,138,0),0 0 32px rgba(143,188,138,.5)}
+  100%{box-shadow:0 0 0 0 rgba(143,188,138,0),0 0 20px rgba(143,188,138,.35)}}
+@keyframes rm-live-aura{0%,100%{box-shadow:0 0 0 1px rgba(143,188,138,.32),0 0 24px rgba(143,188,138,.20),var(--shadow)}
+  50%{box-shadow:0 0 0 1px rgba(143,188,138,.6),0 0 42px rgba(143,188,138,.38),var(--shadow)}}
+.stop.current .stop-marker{animation:rm-live-pulse 2.2s ease-out infinite;
+  border-color:#b7dd96;color:#eaffd8}
+.stop.current .stop-card{animation:rm-live-aura 2.2s ease-in-out infinite;
+  border-color:rgba(143,188,138,.6)}
+.stop.current .stop-kind::after{content:""} /* v7.29: no LIVE text */
+.roadmap-bar{z-index:7}
+@media(max-width:760px){
+  .roadmap-stage{--rm-h:540px;--rm-road-center:96px}
+  .timeline{gap:12px;padding:0 calc(50vw - 27vw)}
+  .timeline .stop{flex-basis:54vw;height:var(--rm-h);min-height:0}
+  .stop-card-wrap{height:208px}
+  .stop-card{flex-basis:auto;padding:16px}
+  .timeline .stop:nth-child(even) .stop-card{margin-top:0;flex-basis:auto}
+  .roadmap-road{bottom:18px}
+  .roadmap-center-dot{bottom:calc(18px + var(--rm-road-center));width:29px;height:29px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stop.current .stop-marker,.stop.current .stop-card{animation:none}}
+@media print{.roadmap-road,.roadmap-center-dot{display:none!important}
+  .timeline{height:auto;overflow:visible}.timeline .stop{height:auto}
+  .stop-card-wrap{position:static;transform:none!important;opacity:1!important}
+  .stop-stem,.stop-marker{display:none}}
+
+/* ===== v7.28 final Roadmap (concept2 engine, grafted); v7.29 polish =====
+   Steep arc road (canvas, true gradient fade into slate at both
+   edges), markers anchored to the road at road speed between the
+   dashes, plain ring markers (no icons under the glass), small
+   Liquid Glass center dot following SITE.glass, pulsing green
+   LIVE current, Prev/Next, click-for-detail. Everything fades
+   entirely: cards by distance, road by gradient, markers/stems
+   by horizontal + vertical fade (gone before the arc could clip
+   them at the stage bottom/edges). Mobile: section is at least
+   one viewport tall so Contact never peeks in too soon. */
+#roadmap .roadmap-stage{position:relative;height:648px;overflow:hidden;
+  width:100vw;margin-left:calc(50% - 50vw)}
+#road-canvas{position:absolute;inset:0;z-index:0;pointer-events:none}
+#road-overlay{position:absolute;inset:0;z-index:1;pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+#roadmap .timeline{position:absolute;inset:0;z-index:2;display:flex;
+  align-items:flex-start;overflow-x:auto;overflow-y:hidden;gap:28px;
+  height:auto;padding:78px calc(50vw - min(181px,41vw)) 30px; /* v7.31: top headroom so the current box's green bloom fades out inside the stage instead of clipping on the timeline's top edge (rigid line at pulse peak, mobile) */
+  perspective:1200px;cursor:grab;scroll-snap-type:none;scrollbar-width:none;
+  mask-image:linear-gradient(90deg,transparent,#000 23%,#000 77%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 23%,#000 77%,transparent);
+  touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#roadmap .timeline::-webkit-scrollbar{display:none;width:0;height:0}
+#roadmap .timeline.dragging{cursor:grabbing}
+#roadmap .timeline .stop{flex:0 0 min(362px,82vw);height:auto;min-height:196px;
+  display:block;padding:24px;border-radius:var(--radius);position:relative;
+  cursor:pointer;transform-origin:50% 60%;will-change:transform,opacity;
+  background:linear-gradient(160deg,var(--glass-2),var(--glass) 55%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.35);
+  backdrop-filter:blur(var(--glass-blur)) saturate(1.35);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.14)}
+#roadmap .timeline .stop:hover{transform:var(--cf,none) translateY(-5px)}
+#roadmap .stop:focus-visible{outline:2px solid rgba(201,161,92,.7);outline-offset:3px}
+.road-stem{position:absolute;width:1px;margin-left:-.5px;z-index:1;
+  background:linear-gradient(180deg,rgba(226,193,132,.55),rgba(226,193,132,.16))}
+.road-marker{position:absolute;width:30px;height:30px;margin:0;transform-origin:50% 50%;
+  border-radius:50%;z-index:2;border:2px solid rgba(201,161,92,.85);
+  background:rgba(22,20,18,.28);
+  box-shadow:0 0 0 4px rgba(201,161,92,.10),inset 0 0 0 1px rgba(255,250,240,.10)}
+.road-marker[data-kind="completed"]{border-color:rgba(143,188,138,.8)}
+.road-marker[data-kind="career"]{border-color:rgba(217,138,106,.85)}
+.road-marker[data-kind="future"]{border-color:rgba(150,168,188,.8)}
+/* v7.29: current road marker is STATIC green — no pulse here.
+   The gentle perimeter pulse on the current BOX is the only
+   live indicator (no LIVE text in the box either). */
+.road-marker.current{border-color:#a8d3a2;background:rgba(127,176,105,.20)}
+/* 24px: fills the marker ring's 26px inner negative circle
+   (30px marker, 2px border) without encompassing the ring */
+.glass-dot{position:absolute;left:50%;width:24px;height:24px;margin:0;
+  transform:translate(-50%,-50%);
+  border-radius:50%;z-index:3;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,250,240,calc(var(--glass-opacity) + .10)),rgba(255,250,240,var(--glass-opacity)) 55%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.35);
+  backdrop-filter:blur(var(--glass-blur)) saturate(1.35);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 10px 28px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.30)}
+.glass-dot::after{content:"";position:absolute;inset:0;width:6px;height:6px;
+  margin:auto;border-radius:50%;background:rgba(243,239,230,.85);
+  box-shadow:0 0 8px rgba(226,193,132,.8)}
+#roadmap .stop .date-pill{display:inline-block;padding:4px 12px;border-radius:999px;
+  font-size:11px;font-weight:680;letter-spacing:.12em;text-transform:uppercase;
+  color:#211806;background:linear-gradient(160deg,#dcb877,var(--brass))}
+#roadmap .stop[data-kind="completed"] .date-pill{background:linear-gradient(160deg,#a8d3a2,#7fb069)}
+#roadmap .stop[data-kind="career"] .date-pill{background:linear-gradient(160deg,#e0a184,#c47a56)}
+#roadmap .stop[data-kind="future"] .date-pill{background:linear-gradient(160deg,#b8c6d4,#8fa3b8)}
+#roadmap .stop .kind{display:block;margin-top:14px;font-size:11px;font-weight:680;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--brass-ink)}
+/* v7.29: no LIVE text/tag in the box — perimeter pulse only */
+/* Current box: clean outlined glass (above) + super-gentle green
+   LIVE pulse around its whole perimeter — no tiny upper-left dot
+   (.stop::before stays display:none). Slow rhythmic breathing of
+   border + outer glow only; box size/position never moves. */
+@keyframes rm-live-perimeter{
+  0%,100%{border-color:rgba(127,176,105,.42);
+    box-shadow:var(--shadow),0 0 0 1px rgba(127,176,105,.10),0 0 18px -4px rgba(127,176,105,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+  50%{border-color:rgba(168,211,162,.78);
+    box-shadow:var(--shadow),0 0 0 1px rgba(127,176,105,.22),0 0 34px -6px rgba(127,176,105,.48),inset 0 1px 0 rgba(255,255,255,.14)}}
+#roadmap .stop.current{border-color:rgba(127,176,105,.55);
+  box-shadow:var(--shadow),0 0 34px -6px rgba(127,176,105,.45),inset 0 1px 0 rgba(255,255,255,.14);
+  animation:rm-live-perimeter 2.8s ease-in-out infinite}
+#roadmap .stop h3{font-size:18px;letter-spacing:-.015em;margin:8px 0 6px}
+#roadmap .stop p{font-size:14.5px;color:var(--ink-2)}
+#roadmap .stop .open{display:block;margin-top:16px;font-size:13.5px;font-weight:620;color:var(--brass-ink)}
+.road-controls{max-width:760px;margin:14px auto 0;padding:0 24px;display:flex;align-items:center;gap:10px}
+.road-btn{padding:8px 16px;border-radius:999px;border:1px solid var(--line);cursor:pointer;
+  background:linear-gradient(160deg,var(--glass-2),var(--glass) 55%);color:var(--ink-2);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.35);
+  backdrop-filter:blur(var(--glass-blur)) saturate(1.35);
+  font:550 13.5px/1 inherit;transition:transform .35s var(--ease),color .3s var(--ease)}
+.road-btn:hover{transform:translateY(-2px);color:var(--ink)}
+.road-hint{margin-left:auto;color:var(--ink-3);font-size:12.5px}
+#roadmap .roadmap-bar{position:relative;z-index:7}
+@media(max-width:760px){
+  #roadmap{min-height:100svh}
+  #roadmap .roadmap-stage{height:680px}
+  .road-hint{display:none}
+  #roadmap .timeline{padding-left:calc(50vw - 34vw);padding-right:calc(50vw - 34vw)}
+  #roadmap .timeline .stop{flex-basis:68vw}}
+@media(prefers-reduced-motion:reduce){
+  #roadmap .stop.current{animation:none!important}}
+@media print{#road-canvas,#road-overlay,.glass-dot,.road-controls{display:none!important}
+  #roadmap .roadmap-stage{height:auto;overflow:visible;width:auto;margin:0}
+  #roadmap .timeline{position:static;height:auto;overflow:visible;flex-wrap:wrap;
+    mask-image:none;-webkit-mask-image:none;padding:0}
+  #roadmap .timeline .stop{flex:1 1 240px;opacity:1!important;transform:none!important}}
+
+/* ===== v7.30 Roadmap interaction + road-edge fade =====
+   Dragging the road/boxes never highlights text; the opened
+   detail card is the opposite — fully selectable/copyable.
+   Canvas also gets a soft vertical dissolve so the descending
+   arc can never be hard-cut by the stage bottom (the horizontal
+   spacing-based gradient lives in drawRoad). */
+#roadmap .timeline,#roadmap .timeline *,#roadmap .roadmap-bar,
+#roadmap .road-controls,#roadmap .road-controls *{
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rm-overlay .rm-card,.rm-overlay #rm-content,.rm-overlay #rm-content *{
+  -webkit-user-select:text;user-select:text;cursor:text}
+.rm-overlay .rm-close{-webkit-user-select:none;user-select:none;cursor:pointer}
+#road-canvas{
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 82%,transparent 99%);
+  mask-image:linear-gradient(180deg,#000 0,#000 82%,transparent 99%)}
+@media print{#road-canvas{display:none!important}}
+
+/* Experience detail (v7.32): boxes are clickable, hover is silent.
+   Detail reuses the Roadmap overlay (.rm-*) — same animation,
+   same project open/close sounds as Projects + Roadmap. */
+.skill{cursor:pointer}
+.skill .open{display:block;margin-top:16px;font-size:13.5px;font-weight:620;color:var(--brass-ink);
+  transition:transform .55s var(--ease),color .55s var(--ease)}
+.skill:hover .open,.skill:focus-visible .open{transform:translate(5px,-2px);color:#f0d29a}
+.rm-card .skill-detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px}
+.rm-card .detail-points{margin:0 0 14px;padding-left:20px;color:var(--ink-2);font-size:16px}
+.rm-card .detail-points li{margin-bottom:8px}
+@media print{#skills .skill .open{display:none!important}}
 </style>
 </head>
 <body>
@@ -784,7 +1106,7 @@ body.nav-scrolling .hero-slide{transition:none}
 </div></nav>
 <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Toggle interface sounds"><span class="dot" aria-hidden="true"></span><span id="sound-label">Sound on</span></button>
 
-<header id="top">
+<header id="top" class="slides-pending">
 <div class="hero-wall" id="hero-wall" aria-hidden="true"></div>
 <div class="hero-slides" id="hero-slides" aria-hidden="true"></div>
 <div class="logo-bg" id="logo-bg" aria-hidden="true"><img id="logo-bg-img" alt="" src="data:image/webp;base64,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"></div><div class="robo-side robo-left" aria-hidden="true"><svg viewBox="0 0 560 640" class="wf-svg" role="img" aria-label="Articulated robot arm wireframe"><defs><linearGradient id="artg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a332a" stop-opacity=".72"/><stop offset="1" stop-color="#141210" stop-opacity=".66"/></linearGradient></defs><style>
@@ -861,13 +1183,25 @@ body.nav-scrolling .hero-slide{transition:none}
 <section id="roadmap"><div class="wrap">
   <div class="sec-head headline"><span class="sec-no mono">4 · Roadmap</span><h2 id="roadmap-title"></h2></div>
   <p class="sec-sub todo" id="timeline-sub"></p>
-  <div class="roadmap-stage"><div class="timeline" id="timeline-list" tabindex="0" aria-label="Roadmap milestones, scroll horizontally"></div><div class="roadmap-bar" id="roadmap-bar" role="slider" tabindex="0" aria-label="Roadmap position — drag to navigate milestones" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="roadmap-thumb"></i></div></div>
+  <div class="roadmap-stage" id="roadmap-stage">
+    <canvas id="road-canvas" aria-hidden="true"></canvas>
+    <div id="road-overlay" aria-hidden="true"></div>
+    <div class="timeline" id="timeline-list" tabindex="0" aria-label="Roadmap milestones, scroll horizontally"></div>
+    <div class="glass-dot" id="glass-dot" aria-hidden="true"></div>
+  </div>
+  <div class="roadmap-bar" id="roadmap-bar" role="slider" tabindex="0" aria-label="Roadmap position — drag to navigate milestones" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="roadmap-thumb"></i></div>
+  <div class="road-controls">
+    <button class="road-btn" id="road-prev" type="button">← Prev</button>
+    <button class="road-btn" id="road-next" type="button">Next →</button>
+    <span class="road-hint" id="road-hint"></span>
+  </div>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
   <div class="sec-head headline"><span class="sec-no mono">5 · Contact</span><h2 id="contact-title"></h2></div>
   <p class="sec-sub todo" id="contact-text"></p>
   <div class="btns" id="contact-links"></div>
+  <img class="contact-logo" src="assets/logo-black-clean.png" alt="Maelstrom Engineering logo" loading="lazy" onerror="this.onerror=null;this.src='assets/logo-black.png'">
   <div class="contact-close">
     <div class="contact-card glass">
       <div class="contact-card-head mono">Elsewhere</div>
@@ -883,6 +1217,13 @@ body.nav-scrolling .hero-slide{transition:none}
   <span id="footer-left"></span>
   <span class="mono">LOGAN MAELSTROM · ROBOTICS ENGINEERING</span>
 </div></div></footer>
+
+<div class="rm-overlay" id="rm-overlay" aria-hidden="true">
+  <article class="rm-card glass" role="dialog" aria-modal="true" aria-label="Roadmap milestone detail">
+    <button class="close rm-close" id="rm-close" aria-label="Close">✕</button>
+    <div id="rm-content"></div>
+  </article>
+</div>
 
 <!-- Project overlay system (v7.9, rebuilt from scratch — no native modal
      element, so no native scrollbar artifacts; golden thumb only).
@@ -954,6 +1295,9 @@ const SITE = {
   // stock meant to be replaced with your real photos — drop yours
   // in assets/backdrops/ and list them here. Empty array [] brings
   // back the walnut slats (or the single heroBackdrop above).
+  // v7.28: first paint is dark slate (no walnut ghost-flash);
+  // the first slide is preloaded in the <head> — if you replace
+  // heroSlides[0], update that preload href too (see README).
   heroSlides: [
     "assets/backdrops/sample-1.webp",
     "assets/backdrops/sample-2.webp",
@@ -966,6 +1310,17 @@ const SITE = {
   // Hero text alignment EXPERIMENT: "center" (current) or "left"
   // (the previous layout). Flip this one word to revert.
   heroAlign: "center",
+  // Liquid Glass frostedness (v7.28) — your iPhone-slider knobs.
+  // Defaults are EXACTLY the v7.27 look; touch nothing, nothing
+  // changes. Less frosted / more transparent: lower BOTH
+  // (try blur:12, opacity:0.05). More frosted: raise both
+  // (try blur:24, opacity:0.14). blur = backdrop-blur px on the
+  // main glass surfaces (smaller chips/buttons keep their v7.27
+  // offsets from it); opacity = strongest glass tint alpha (the
+  // gradient's other stops keep their ratios). Dark caption
+  // chips keep their fixed dark tint for legibility — only
+  // their blur follows the knob. Full table in README.
+  glass: { blur: 18, opacity: 0.09 },
   /* UI SOUNDS — full modular control (v7.22). Edit here only:
      enabled:false silences everything; masterVolume 0-1 overall.
      Each clip: enabled on/off, file (swap in your own mp3 from
@@ -985,17 +1340,17 @@ const SITE = {
       nav: "hoverClick",          // top tabs + brand
       roadmapPass: "hoverClick",  // box center crosses display center
       roadmapSnap: "hoverClick",  // snap settles box center on middle
-      skillsHover: "hoverClick",  // experience matrix hover
       projectOpen: "projectOpen",
       projectClose: "projectClose",
       galleryExpand: "galleryExpand",
+      galleryCycle: "hoverClick", // prev/next photo buttons + arrow keys
       galleryClose: "galleryClose",
     },
     synth: {
       woodNotch:   { enabled:true, volume:1.0 },  // about/social links
       sageChime:   { enabled:true, volume:1.0 },  // resume download
       brassToggle: { enabled:true, volume:1.0 },  // sound on/off pill
-      brassDetent: { enabled:true, volume:1.0 },  // skills expand (very soft)
+      brassDetent: { enabled:true, volume:1.0 },  // spare synth, currently unassigned
     },
   },
   /* Section backdrop photos — OPTIONAL. Leave backdrop:"" for the
@@ -1040,29 +1395,57 @@ const SITE = {
   skillsTitle: "TODO — your experience headline",
   skillsSub: "TODO Logan: one honest line about your levels — working vs learning, your calibration.",
   // Six skill cards. Rename, rewrite, re-tag freely; copy a block to add one.
+  // Clicking a card opens its detail overlay (same animation +
+  // sounds as Projects/Roadmap). Paint detail + detailPoints in
+  // your voice — honest level, evidence, what you're learning next.
+  // detailPoints: add/remove "TODO" lines freely; [] hides the list.
   skills: [
-    {title:"TODO — Skill area 1", blurb:"TODO: what you can actually do here, one honest sentence. (Prompt: mechanical design & CAD?)", tags:["TODO","TODO","TODO"]},
-    {title:"TODO — Skill area 2", blurb:"TODO: one honest sentence. (Prompt: embedded firmware?)", tags:["TODO","TODO","TODO"]},
-    {title:"TODO — Skill area 3", blurb:"TODO: one honest sentence. (Prompt: electronics & PCB?)", tags:["TODO","TODO","TODO"]},
-    {title:"TODO — Skill area 4", blurb:"TODO: one honest sentence. (Prompt: optics & wearables?)", tags:["TODO","TODO","TODO"]},
-    {title:"TODO — Skill area 5", blurb:"TODO: one honest sentence. (Prompt: robotics coursework?)", tags:["TODO","TODO","TODO"]},
-    {title:"TODO — Skill area 6", blurb:"TODO: one honest sentence. (Prompt: prototyping & process?)", tags:["TODO","TODO","TODO"]},
+    {title:"TODO — Skill area 1", blurb:"TODO: what you can actually do here, one honest sentence. (Prompt: mechanical design & CAD?)", tags:["TODO","TODO","TODO"],
+     detail:"TODO Logan: the in-depth version — what you can actually do here, how you learned it, and where your honest level sits. Your words.",
+     detailPoints:["TODO: evidence — a build, class, or bench result that proves it.","TODO: tools/methods you reach for here.","TODO: what you are learning next in this area."]},
+    {title:"TODO — Skill area 2", blurb:"TODO: one honest sentence. (Prompt: embedded firmware?)", tags:["TODO","TODO","TODO"],
+     detail:"TODO Logan: the in-depth version — what you can actually do here, how you learned it, and where your honest level sits. Your words.",
+     detailPoints:["TODO: evidence — a build, class, or bench result that proves it.","TODO: tools/methods you reach for here.","TODO: what you are learning next in this area."]},
+    {title:"TODO — Skill area 3", blurb:"TODO: one honest sentence. (Prompt: electronics & PCB?)", tags:["TODO","TODO","TODO"],
+     detail:"TODO Logan: the in-depth version — what you can actually do here, how you learned it, and where your honest level sits. Your words.",
+     detailPoints:["TODO: evidence — a build, class, or bench result that proves it.","TODO: tools/methods you reach for here.","TODO: what you are learning next in this area."]},
+    {title:"TODO — Skill area 4", blurb:"TODO: one honest sentence. (Prompt: optics & wearables?)", tags:["TODO","TODO","TODO"],
+     detail:"TODO Logan: the in-depth version — what you can actually do here, how you learned it, and where your honest level sits. Your words.",
+     detailPoints:["TODO: evidence — a build, class, or bench result that proves it.","TODO: tools/methods you reach for here.","TODO: what you are learning next in this area."]},
+    {title:"TODO — Skill area 5", blurb:"TODO: one honest sentence. (Prompt: robotics coursework?)", tags:["TODO","TODO","TODO"],
+     detail:"TODO Logan: the in-depth version — what you can actually do here, how you learned it, and where your honest level sits. Your words.",
+     detailPoints:["TODO: evidence — a build, class, or bench result that proves it.","TODO: tools/methods you reach for here.","TODO: what you are learning next in this area."]},
+    {title:"TODO — Skill area 6", blurb:"TODO: one honest sentence. (Prompt: prototyping & process?)", tags:["TODO","TODO","TODO"],
+     detail:"TODO Logan: the in-depth version — what you can actually do here, how you learned it, and where your honest level sits. Your words.",
+     detailPoints:["TODO: evidence — a build, class, or bench result that proves it.","TODO: tools/methods you reach for here.","TODO: what you are learning next in this area."]},
   ],
+  // Projects layout: columns on desktop (1 = old full-width rows,
+  // 2 = condensed cards, 3 = dense). Mobile is always 1 column.
+  // Raise it as the catalogue grows. Optional per-project folder:""
+  // field is future-ready grouping — set e.g. folder:"Robotics" on a
+  // PROJECTS block and a small folder chip shows; leave "" for none.
+  projectColumns: 2,
   workTitle: "TODO — your projects headline",
   workSub: "TODO Logan: one line introducing your projects — hand-picked, documented, honest. Your words.",
   roadmapTitle: "TODO — your roadmap headline",
   timelineSub: "TODO: one line — where this is going.",
+  // Roadmap hint line under Prev/Next — tweak wording anytime,
+  // or set "" to hide it. Plain text only.
+  roadmapHint: "Drag / scroll · markers snap under the glass dot · click a box for detail",
   // ROADMAP milestones, chronological, horizontally scrollable.
   // Copy a block to add one. Set current:true on the ONE milestone
   // you're working on now — it gets the green live pulse.
   // Move current:true (or delete it) anytime; that's the toggle.
   timeline: [
-    {date:"TODO — date", title:"TODO — finished project", text:"TODO: what you built and what it proved."},
-    {date:"TODO — date", title:"TODO — finished project", text:"TODO: what you built and what it proved."},
-    {date:"TODO — date", title:"TODO — milestone", text:"TODO: one or two sentences."},
-    {date:"TODO — date", title:"TODO — current build", text:"TODO: what you're working on right now.", current:true},
-    {date:"Summer 2027", title:"Odense, Denmark", text:"TODO: what you want from those three months, in your voice."},
-    {date:"TODO — date", title:"TODO — the longer arc", text:"TODO: where the career points."},
+    {date:"TODO — date", kind:"Completed", title:"TODO — finished project", text:"TODO: what you built and what it proved.", detail:"TODO Logan: the fuller story — what it was, your slice, what it proved, and what you'd do differently. Career and project milestones both belong here."},
+    {date:"TODO — date", kind:"Completed", title:"TODO — finished milestone", text:"TODO: a course, build, or step completed.", detail:"TODO: detail slot — evidence, outcome, lesson. Your words."},
+    {date:"TODO — date", kind:"Completed", title:"TODO — finished project", text:"TODO: what you built and what it proved.", detail:"TODO: detail slot — the fuller story in your voice."},
+    {date:"TODO — date", kind:"Milestone", title:"TODO — milestone", text:"TODO: one or two sentences.", detail:"TODO: detail slot — why this step mattered."},
+    {date:"TODO — date", kind:"Current", title:"TODO — current build", text:"TODO: what you're working on right now.", detail:"TODO: detail slot — current state, next gate, honest status.", current:true},
+    {date:"TODO — date", kind:"Career", title:"TODO — internship applications", text:"TODO: where you're applying and why.", detail:"TODO: detail slot — targets, timeline, what you're preparing."},
+    {date:"Summer 2027", kind:"Career", title:"Odense, Denmark", text:"TODO: what you want from those three months, in your voice.", detail:"TODO: detail slot — the plan for Odense, in your words."},
+    {date:"TODO — date", kind:"Future", title:"TODO — next build", text:"TODO: the build after this one.", detail:"TODO: detail slot — ambition, labeled as ambition."},
+    {date:"TODO — date", kind:"Future", title:"TODO — the longer arc", text:"TODO: where the career points.", detail:"TODO: detail slot — the long arc, stated plainly."},
   ],
   contactTitle: "TODO — your closing headline",
   contactText: "TODO Logan: who should reach out, for what, and why it's easy to say yes (already local in Odense, dual USA + Danish citizen). Your voice.",
@@ -1157,6 +1540,16 @@ const PROJECTS = [
    ============================================================ */
 const $=s=>document.querySelector(s);
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Liquid Glass knobs (v7.28): SITE.glass -> CSS variables.
+   Missing/invalid values keep the stylesheet defaults,
+   which are the exact v7.27 look. */
+(function(){const g=SITE.glass||{};
+  const root=document.documentElement.style;
+  if(Number.isFinite(g.blur))
+    root.setProperty("--glass-blur",Math.min(60,Math.max(0,g.blur))+"px");
+  if(Number.isFinite(g.opacity))
+    root.setProperty("--glass-opacity",String(Math.min(1,Math.max(0,g.opacity))));
+})();
 
 /* ============================================================
    v7.22 UI SOUNDS — modest, organic, professional.
@@ -1173,7 +1566,8 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
    Custom synthesized picks, reworked lighter/rigid/quieter, fill gaps:
      about/social links = Wood notch
      resume download = Sage chime · mute toggle = Brass toggle
-     skills expand = Brass detent (very soft)
+     experience boxes: hover/focus SILENT (v7.32); click opens
+     detail with project open/close sounds, like Roadmap
    Slideshow stays silent. First tap/click unlocks audio
    (browser rule, no permission popup). Toggle persists;
    reduced-motion defaults sound OFF until user turns it on.
@@ -1243,26 +1637,32 @@ const Snd=(()=>{
  ["pointerdown","mousedown","touchend"].forEach(ev=>
    addEventListener(ev,unlock,{passive:true,capture:true}));
  addEventListener("keydown",unlock);
+  const lastClipStart={};
+  function playClip(buf,gain){
+    const src=ctx.createBufferSource(),g=ctx.createGain(),t=ctx.currentTime;
+    src.buffer=buf;g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(gain,t+.004);
+    g.gain.setValueAtTime(gain,t+Math.max(.004,buf.duration-.012));
+    g.gain.linearRampToValueAtTime(0,t+buf.duration);
+    src.connect(g);g.connect(master);src.start();}
   async function clip(name,gain){
     const cfg=(SCfg().clips||{})[name];
     if(!enabled||(cfg&&cfg.enabled===false))return;
+    const nowMs=performance.now();
+    if(nowMs-(lastClipStart[name]||0)<45)return; /* anti-screech stack guard */
+    lastClipStart[name]=nowMs;
     if(!ctx&&!unlocked)return; /* hover before first click: don't create a suspended ctx (Safari) */
     if(gain===undefined)gain=cfg?cfg.volume??.7:.7;
    /* fast path: cached buffer plays immediately, overlapping
       retriggers allowed at any user speed, no throttle */
-   if(ctx&&ctx.state==="running"&&ready[name]){
-     const src=ctx.createBufferSource(),g=ctx.createGain();
-     src.buffer=ready[name]; g.gain.value=gain;
-     src.connect(g); g.connect(master); src.start(); return;}
+   if(ctx&&ctx.state==="running"&&ready[name]){playClip(ready[name],gain);return;}
    const c=await ensure(); if(!c)return;
    if(c.state!=="running"){try{await c.resume()}catch(e){}}
    if(c.state!=="running")return;
    const buf=ready[name]||await Promise.race([buffers[name],
      new Promise(r=>setTimeout(()=>r(null),600))]);
    if(!buf||!enabled)return;
-   const src=c.createBufferSource(),g=c.createGain();
-   src.buffer=buf; g.gain.value=gain;
-   src.connect(g); g.connect(master); src.start();
+   playClip(buf,gain);
  }
  /* --- synthesized helpers (exact audition recipes) --- */
  function env(g,t,a,peak,dur){g.gain.setValueAtTime(0,t);
@@ -1294,12 +1694,17 @@ const Snd=(()=>{
      setTimeout(()=>click(c,1500,.02,.035),42)},
    sageChime:c=>{ping(c,1175,.28,.034);
      setTimeout(()=>ping(c,1568,.32,.024),95)},
+   /* flipped toggle bite: on = low->high, off = high->low */
+   brassToggleOn:c=>{click(c,1550,.025,.045);
+     setTimeout(()=>click(c,1950,.025,.055),62)},
+   brassToggleOff:c=>{click(c,1950,.025,.055);
+     setTimeout(()=>click(c,1550,.025,.045),62)},
    brassToggle:c=>{click(c,1950,.025,.055);
      setTimeout(()=>click(c,1550,.025,.045),62)},
    brassDetent:c=>click(c,2150,.02,.028) /* very soft */
  };
   async function synth(name){
-    const cfg=(SCfg().synth||{})[name];
+    const cfg=(SCfg().synth||{})[name]||(SCfg().synth||{}).brassToggle;
     if(!enabled||(cfg&&cfg.enabled===false)||!SYNTH[name])return;
     if(!ctx&&!unlocked)return;
     const c=await ensure(); if(!c)return;
@@ -1309,8 +1714,8 @@ const Snd=(()=>{
   }
   const evClip=ev=>clip(((SCfg().events||{})[ev])||ev);
  if(btn)btn.addEventListener("click",async()=>{
-   if(enabled){await synth("brassToggle");enabled=false;}
-   else{enabled=true;await synth("brassToggle");}
+   if(enabled){await synth("brassToggleOff");enabled=false;}
+   else{enabled=true;await synth("brassToggleOn");}
    try{localStorage.setItem("maelstrom-sound",enabled?"on":"off")}catch(e){}
    paint();
  });
@@ -1321,14 +1726,8 @@ const Snd=(()=>{
    else if(e.target.closest(".fact-link[href],#contact-links a,#contact-socials a"))
      synth("woodNotch");
  });
- /* skills expand (hover/focus) = Brass detent, very soft, throttled.
-    Silent until first click unlocks audio (browser rule). */
- const skillSound=()=>evClip("skillsHover"); /* same clean click, matches hover speed */
- document.addEventListener("mouseover",e=>{
-   const s=e.target.closest&&e.target.closest(".skill");
-   if(s&&!s.contains(e.relatedTarget))skillSound();});
- document.addEventListener("focusin",e=>{
-   if(e.target.closest&&e.target.closest(".skill"))skillSound();});
+ /* v7.32: Experience hover/focus is silent — no clicky sound.
+    Clicking a box opens its detail (project open/close sounds). */
  return {clip,synth,evClip,get enabled(){return enabled}};
 })();
 
@@ -1366,57 +1765,76 @@ const HERO_SLIDE_EMBEDDED={
 /* hero wall: SITE.heroSlides slideshow > heroBackdrop > walnut slats.
    Crossfade behind logo/manipulators; same vertical slate fade +
    parallax. Pauses offscreen / tab hidden; reduced-motion = static
-   first photo. External paths primary; embedded sample copies cover previews. */
+   first photo. External paths primary; embedded sample copies cover previews.
+   v7.28 first paint: header starts .slides-pending (dark slate, no
+   walnut ghost-flash). The show starts as soon as the FIRST slide is
+   ready (the rest join the rotation as they load) instead of waiting
+   for all of them. Empty heroSlides, every slide failing, or an 8s
+   timeout removes .slides-pending and the walnut fallback fades in;
+   a slide that arrives after the timeout still takes over. */
 (function(){
   const head=document.querySelector("header");
+  const revealFallback=()=>{if(head)head.classList.remove("slides-pending");};
   const slides=(SITE.heroSlides||[]).filter(Boolean);
   if(slides.length){
-    const box=$("#hero-slides"); if(!box||!head)return;
+    const box=$("#hero-slides"); if(!box||!head){revealFallback();return;}
     const hold=Math.max(2,SITE.heroSlideSeconds||6.5)*1000;
     const fade=Math.max(.2,SITE.heroSlideFadeSeconds||1.6);
     box.style.setProperty("--slide-fade",fade+"s");
-    const loaded=[];
-    let pending=slides.length;
-    const start=()=>{
-      if(!loaded.length)return; /* none loaded = slats stay */
-      loaded.sort((a,b)=>a.i-b.i);
-      const els=loaded.map(({src})=>{
-        const d=document.createElement("div");
-        d.className="hero-slide";
-        d.style.backgroundImage=`url("${src}")`;
-        d.style.backgroundPosition=SITE.heroSlidePosition||"center top";
-        box.appendChild(d); return d;
-      });
-      head.classList.add("slideshow");
-      let cur=0; els[0].classList.add("active");
+    const els=slides.map(()=>{const d=document.createElement("div");
+      d.className="hero-slide";
+      d.style.backgroundPosition=SITE.heroSlidePosition||"center top";
+      box.appendChild(d); return d;});
+    const ready=new Array(slides.length).fill(false);
+    let cur=-1,pending=slides.length,firstFailed=false;
+    let timer=null,visible=true;
+    const advance=()=>{for(let step=1;step<=els.length;step++){
+      const n=(cur+step)%els.length;
+      if(n!==cur&&ready[n]){els[cur].classList.remove("active");
+        cur=n;els[cur].classList.add("active");return;}}};
+    const play=()=>{if(cur>=0&&!reduced&&els.length>1&&!timer&&visible&&!document.hidden)
+      timer=setInterval(advance,hold);};
+    const pause=()=>{clearInterval(timer);timer=null;};
+    const start=(i)=>{cur=i;
+      head.classList.add("slideshow");revealFallback();
+      els[i].classList.add("active");
       if(els.length<2||reduced)return; /* static first photo */
-      let timer=null,visible=true;
-      const advance=()=>{els[cur].classList.remove("active");
-        cur=(cur+1)%els.length; els[cur].classList.add("active");};
-      const play=()=>{if(!timer&&visible&&!document.hidden)
-        timer=setInterval(advance,hold);};
-      const pause=()=>{clearInterval(timer);timer=null;};
       new IntersectionObserver(es=>{visible=es[0].isIntersecting;
         visible?play():pause();},{threshold:.05}).observe(head);
       document.addEventListener("visibilitychange",
         ()=>document.hidden?pause():play());
-      play();
-    };
+      play();};
+    /* start on slide 1 the moment it is ready; if slide 1 failed
+       outright, start on the first slide that did load */
+    const maybeStart=()=>{if(cur>=0)return;
+      if(ready[0])start(0);
+      else if(firstFailed){const i=ready.indexOf(true);
+        if(i>=0)start(i);}};
+    const failTimer=setTimeout(()=>{if(cur<0)revealFallback();},8000);
+    const settled=()=>{if(--pending===0){clearTimeout(failTimer);
+      if(cur<0)revealFallback();}};
     slides.forEach((src,i)=>{const p=new Image();
-      p.onload=()=>{loaded.push({src,i});if(--pending===0)start();};
+      if(i===0)p.fetchPriority="high"; /* first slide first */
+      p.onload=()=>{els[i].style.backgroundImage=`url("${src}")`;
+        ready[i]=true;maybeStart();settled();};
       p.onerror=()=>{const emb=HERO_SLIDE_EMBEDDED[src];
-        if(emb)loaded.push({src:emb,i});
-        if(--pending===0)start();};
+        if(emb){els[i].style.backgroundImage=`url("${emb}")`;
+          ready[i]=true;}
+        else if(i===0)firstFailed=true;
+        maybeStart();settled();};
       p.src=src;});
     return;
   }
-  if(!SITE.heroBackdrop)return;
+  if(!SITE.heroBackdrop){revealFallback();return;} /* empty = walnut */
   const wall=$("#hero-wall");
-  if(!wall||!head)return;
+  if(!wall||!head){revealFallback();return;}
   const probe=new Image();
-  probe.onload=()=>{wall.style.backgroundImage=`url("${SITE.heroBackdrop}")`;
+  const wallTimer=setTimeout(revealFallback,8000);
+  probe.onload=()=>{clearTimeout(wallTimer);
+    wall.style.backgroundImage=`url("${SITE.heroBackdrop}")`;
     wall.style.backgroundPosition=SITE.heroBackdropPosition||"center top";
-    head.classList.add("custom-wall");};
+    head.classList.add("custom-wall");revealFallback();};
+  probe.onerror=()=>{clearTimeout(wallTimer);revealFallback();};
   probe.src=SITE.heroBackdrop; /* missing file = slats stay */
 })();
 /* logo background: SITE.logoStyle raw-black | moss | custom | none.
@@ -1456,20 +1874,87 @@ $("#facts-links").innerHTML=(SITE.socials||[]).map(soc=>soc.url
 $("#skills-title").textContent=SITE.skillsTitle||"Experience";
 $("#skills-sub").textContent=SITE.skillsSub;
 $("#skills-grid").innerHTML=SITE.skills.map((s,i)=>`
-  <article class="skill reveal" tabindex="0">
+  <article class="skill reveal" tabindex="0" data-i="${i}" role="button" aria-haspopup="true" aria-label="Open experience detail: ${s.title}">
     <span class="no mono">AXIS ${i+1}</span>
     <h3>${s.title}</h3><p class="todo">${s.blurb}</p>
-    <div class="tags">${s.tags.map((t,j)=>`<span class="tag${j===0?" hot":""}">${t}</span>`).join("")}</div>
+    <div class="tags">${(s.tags||[]).map((t,j)=>`<span class="tag${j===0?" hot":""}">${t}</span>`).join("")}</div>
+    <span class="open">Open detail →</span>
   </article>`).join("");
 $("#work-title").textContent=SITE.workTitle||"Projects";
 $("#work-sub").textContent=SITE.workSub;
 $("#roadmap-title").textContent=SITE.roadmapTitle||"Roadmap";
 $("#timeline-sub").textContent=SITE.timelineSub;
-$("#timeline-list").innerHTML=SITE.timeline.map(m=>{
+$("#road-hint").textContent=SITE.roadmapHint||"";
+$("#timeline-list").innerHTML=SITE.timeline.map((m,i)=>{
   const o=Array.isArray(m)?{date:m[0],title:m[1],text:m[2]}:m;
-  return `<article class="stop reveal${o.current?" current":""}">
-    
-    <time>${o.date}</time><h3>${o.title}</h3><p class="todo">${o.text}</p></article>`;}).join("");
+  const kind=String(o.kind||"Milestone").toLowerCase();
+  return `<article class="stop${o.current?" current":""}" data-kind="${kind}" data-i="${i}" tabindex="0" role="button" aria-haspopup="true" aria-label="Open milestone: ${o.title}">
+    <span class="date-pill">${o.date}</span>
+    <span class="kind">${o.current?"Current":(o.kind||"Milestone")}</span>
+    <h3>${o.title}</h3><p class="todo">${o.text}</p>
+    <span class="open">Open detail →</span></article>`;}).join("");
+/* Detail overlay shared by Roadmap + Experience (v7.32) — same
+   card, same animation, same project open/close sounds as
+   Projects. Roadmap: click a box (drag still drags: a real
+   click is <6px of movement, so coverflow dragging never opens
+   it). Experience: click / Enter / Space on a matrix box;
+   hover/focus there is silent. */
+(function(){
+  const ov=$("#rm-overlay"),content=$("#rm-content");let downX=0,downY=0,downStop=null;
+  function openDetail(html,label){
+    Snd.evClip("projectOpen");
+    content.innerHTML=html;
+    ov.querySelector(".rm-card").setAttribute("aria-label",label);
+    ov.classList.add("open");ov.setAttribute("aria-hidden","false");
+    document.body.classList.add("ps-locked");$("#rm-close").focus({preventScroll:true});}
+  function openRm(i){const m=SITE.timeline[i];if(!m)return;
+    const o=Array.isArray(m)?{date:m[0],title:m[1],text:m[2]}:m;
+    openDetail(`<span class="stop-date">${o.date}</span>
+      <div class="stop-kind">${o.kind||"Milestone"} · ${i+1} / ${SITE.timeline.length}</div>
+      <h3>${o.title}</h3><p class="todo">${o.text}</p>
+      <p class="todo">${o.detail||"TODO Logan: detail slot — the fuller story in your voice."}</p>`,
+      "Roadmap milestone detail");}
+  function openSkill(i){const s=SITE.skills[i];if(!s)return;
+    const pts=(s.detailPoints||[]).filter(Boolean);
+    openDetail(`<span class="stop-date">Experience</span>
+      <div class="stop-kind">Axis ${i+1} · ${i+1} / ${SITE.skills.length}</div>
+      <h3>${s.title}</h3><p class="todo">${s.blurb||""}</p>
+      ${(s.tags||[]).length?`<div class="skill-detail-tags">${s.tags.map((t,j)=>`<span class="tag${j===0?" hot":""}">${t}</span>`).join("")}</div>`:""}
+      <p class="todo">${s.detail||"TODO Logan: detail slot — the in-depth version in your voice."}</p>
+      ${pts.length?`<ul class="detail-points todo">${pts.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}`,
+      "Experience detail");}
+  function closeRm(){if(!ov.classList.contains("open"))return;
+    Snd.evClip("projectClose");ov.classList.remove("open");
+    ov.setAttribute("aria-hidden","true");document.body.classList.remove("ps-locked");}
+  const tl=$("#timeline-list");
+  /* v7.30: record the box under the pointer at pointerdown.
+     The coverflow drag calls setPointerCapture on the timeline,
+     which retargets the eventual click to the timeline itself —
+     so e.target.closest(".stop") found nothing and NO box opened
+     on Mac. The recorded box opens instead: center, neighbours,
+     and the faint outer-edge boxes alike (any visible box). */
+  tl.addEventListener("pointerdown",e=>{downX=e.clientX;downY=e.clientY;
+    downStop=e.target.closest(".stop");});
+  tl.addEventListener("pointercancel",()=>{downStop=null;});
+  tl.addEventListener("selectstart",e=>e.preventDefault());
+  tl.addEventListener("dragstart",e=>e.preventDefault());
+  tl.addEventListener("click",e=>{
+    const stop=downStop||e.target.closest(".stop");downStop=null;
+    if(Math.hypot(e.clientX-downX,e.clientY-downY)>6)return;
+    if(stop)openRm(+stop.dataset.i);});
+  tl.addEventListener("keydown",e=>{
+    const stop=e.target.closest(".stop");
+    if(stop&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openRm(+stop.dataset.i);}});
+  const sg=$("#skills-grid");
+  sg.addEventListener("click",e=>{
+    const card=e.target.closest(".skill");if(card)openSkill(+card.dataset.i);});
+  sg.addEventListener("keydown",e=>{
+    const card=e.target.closest(".skill");
+    if(card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(+card.dataset.i);}});
+  $("#rm-close").addEventListener("click",closeRm);
+  ov.addEventListener("click",e=>{if(e.target===ov)closeRm();});
+  addEventListener("keydown",e=>{if(e.key==="Escape")closeRm();});
+})();
 /* bring the current milestone into view on load */
 requestAnimationFrame(()=>{const cur=$("#timeline-list .stop.current"),tl=$("#timeline-list");
   if(cur&&tl)tl.scrollLeft=Math.max(0,cur.offsetLeft-tl.clientWidth/2+cur.clientWidth/2);});
@@ -1490,12 +1975,14 @@ $("#contact-socials").innerHTML=(SITE.socials||[]).map(soc=>soc.url
 $("#footer-left").textContent="© "+new Date().getFullYear()+" "+SITE.name+" — robotics engineering portfolio";
 
 const cat=$("#catalogue");
+cat.style.setProperty("--project-columns",String(Math.min(3,Math.max(1,SITE.projectColumns||2))));
 cat.innerHTML=PROJECTS.map((p,i)=>`
 <button class="row reveal${p.status==="draft"?" draft":""}" data-i="${i}" aria-haspopup="true">
   <div class="thumb">${p.thumb
     ?`<img src="${p.thumb}" alt="${p.title}" loading="lazy" onerror="this.remove()"><span class="status-chip">${p.statusLabel}</span>`
     :"Add photo → assets/"}</div>
   <div class="body">
+    ${p.folder?`<span class="folder-chip">${p.folder}</span>`:""}
     <span class="num mono">${i+1} / ${PROJECTS.length}</span>
     <h3>${p.title}</h3>
     <p class="tagline todo">${p.tagline}</p>
@@ -1557,9 +2044,9 @@ function closeProject(){
     document.body.classList.remove("ps-locked");};
   if(reduced)done(); else psTimer=setTimeout(done,340);
 }
-function psMediaShow(gi){
+function psMediaShow(gi,cycle){
   if(!psItems.length)return;
-  Snd.evClip("galleryExpand"); /* gallery expand / step */
+  Snd.evClip(cycle?"galleryCycle":"galleryExpand"); /* expand vs cycle buttons */
   psGi=(gi+psItems.length)%psItems.length;
   $("#ps-media-img").src=psItems[psGi][0];
   $("#ps-media-img").alt=psItems[psGi][1]||"";
@@ -1577,8 +2064,8 @@ cat.addEventListener("click",e=>{
 $("#ps-close").addEventListener("click",closeProject);
 psOverlay.addEventListener("click",e=>{if(e.target===psOverlay||e.target.classList.contains("ps-stage"))closeProject();});
 $("#ps-media-close").addEventListener("click",()=>{Snd.evClip("galleryClose");psMedia.classList.remove("open");setTimeout(psSyncThumb,650);}); /* gallery unexpand */
-$("#ps-media-prev").addEventListener("click",()=>psMediaShow(psGi-1));
-$("#ps-media-next").addEventListener("click",()=>psMediaShow(psGi+1));
+$("#ps-media-prev").addEventListener("click",()=>psMediaShow(psGi-1,true));
+$("#ps-media-next").addEventListener("click",()=>psMediaShow(psGi+1,true));
 psContent.addEventListener("click",e=>{
   const fig=e.target.closest(".gallery figure");
   if(fig)psMediaShow(+fig.dataset.gi);});
@@ -1589,8 +2076,8 @@ addEventListener("keydown",e=>{
   if(!psOverlay.classList.contains("open"))return;
   if(e.key==="Escape"){if(psMedia.classList.contains("open")){Snd.evClip("galleryClose");psMedia.classList.remove("open");}else closeProject();}
   if(psMedia.classList.contains("open")){
-    if(e.key==="ArrowLeft")psMediaShow(psGi-1);
-    if(e.key==="ArrowRight")psMediaShow(psGi+1);}});
+    if(e.key==="ArrowLeft")psMediaShow(psGi-1,true);
+    if(e.key==="ArrowRight")psMediaShow(psGi+1,true);}});
 psScroll.addEventListener("scroll",psSyncThumb,{passive:true});
 addEventListener("resize",psSyncThumb);
 
@@ -1605,11 +2092,11 @@ addEventListener("resize",psSyncThumb);
   const strength=fine?1:.45;
   let tx=0,ty=0,cx=0,cy=0,raf=null;
   function frame(){
-    cx+=(tx-cx)*.06; cy+=(ty-cy)*.06;
+    cx+=(tx-cx)*.16; cy+=(ty-cy)*.16; /* v7.28 redo: was .06 — sluggish tail */
     head.style.setProperty("--px",(cx*strength).toFixed(4));
     head.style.setProperty("--py",(cy*strength).toFixed(4));
     head.style.setProperty("--sy",(Math.min(scrollY,900)*strength).toFixed(1));
-    if(Math.abs(tx-cx)>.0005||Math.abs(ty-cy)>.0005) raf=requestAnimationFrame(frame);
+    if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001) raf=requestAnimationFrame(frame);
     else raf=null;
   }
   function kick(){ if(document.body.classList.contains("nav-scrolling"))return;
@@ -1694,27 +2181,187 @@ if(reduced||!("IntersectionObserver"in window)){
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 }
 
-/* ===== v7.9 Roadmap coverflow =====
+/* ===== v7.9 Roadmap coverflow — cut from deployed v7.27 via roadmap-concept2 =====
    Drag cards OR drag the golden scrollbar; release fluidly snaps
-   (animated ease, not abrupt) to the milestone nearest center. */
+   (animated ease, not abrupt) to the milestone nearest center.
+   CONCEPT2 ADDs are marked inline. */
 (function(){
  const tl=$("#timeline-list"),thumb=$("#roadmap-thumb"),bar=$("#roadmap-bar");
+ const stage=$("#roadmap-stage"),canvas=$("#road-canvas"),overlay=$("#road-overlay"),dot=$("#glass-dot");
  if(!tl||!thumb||!bar)return;
  const cards=[...tl.children];
  let snapAnim=null,snapTimer=null,dragging=false,barDrag=false;
- let prevMid=null,userRoad=false,lastPass=0; /* sounds */
- let crossedCard=null,crossedAt=0; /* last box that clicked crossing center */
+ let prevMid=null,userRoad=false;
+ let crossedCard=null,crossedAt=0;
  const centerOf=c=>c.offsetLeft+c.offsetWidth/2-tl.clientWidth/2;
+ /* CONCEPT2 ADD: overlay stems+markers, one pair per card */
+ const stems=cards.map(()=>{const d=document.createElement("div");d.className="road-stem";overlay.appendChild(d);return d});
+ const markers=cards.map((c,i)=>{const d=document.createElement("div");d.className="road-marker"+(SITE.timeline[i].current?" current":"");
+   d.dataset.kind=String(SITE.timeline[i].kind||'').toLowerCase();overlay.appendChild(d);return d});
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+ /* CONCEPT2 ADD: steep arc geometry. Crest at stage center,
+    y drops parabolically — Logan's red arc. R tied to card
+    spacing so steepness is identical desktop/mobile. */
+ function geom(){
+   const W=stage.clientWidth,H=stage.clientHeight;
+   const spacing=cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:390;
+   return{W,H,spacing,cx:W/2,crest:H*.64,
+     /* steeper arc on narrow screens too (Logan's red arc) */
+     R:clamp(W*.9,420,spacing*3.8),
+     /* road dissolves fully by the stage edges; markers/stems
+        fade sooner than the road so nothing is ever clipped */
+     fadeDist:W*.5,markerFade:Math.min(spacing*2.1,W*.46),
+     /* v7.30: road fades on the BOXES' distance scale (gone by
+        ~2.35 spacings from center), not the stage width — on an
+        ultrawide it now dissolves with the outer boxes instead
+        of running hard into the stage corners. On mobile the
+        stage edge is nearer, so W*.5 still caps it. */
+     roadFadeDist:Math.min(W*.5,spacing*2.35)};
+ }
+ const arcY=(g,x)=>g.crest+((x-g.cx)*(x-g.cx))/(2*g.R);
+ const fadeAt=(g,x)=>1-smooth((Math.abs(x-g.cx)-g.roadFadeDist*.46)/(g.roadFadeDist*.54));
+ const fadeMarker=(g,x,y)=>{const fx=1-smooth((Math.abs(x-g.cx)-g.markerFade*.45)/(g.markerFade*.55));
+   /* vertical fade: fully gone well before the arc could carry a
+      marker/stem past the stage bottom (the clipped-marker bug) */
+   const fy=1-smooth((y-(g.H-128))/92);return fx*fy};
+ function drawRoad(g){
+   const dpr=Math.min(2,devicePixelRatio||1);
+   if(canvas.width!==g.W*dpr||canvas.height!==g.H*dpr){
+     canvas.width=g.W*dpr;canvas.height=g.H*dpr;
+     canvas.style.width=g.W+"px";canvas.style.height=g.H+"px";}
+   const c=canvas.getContext("2d");
+   c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,g.W,g.H);
+   /* road band (v7.29 natural taper): WIDTH and ALPHA are
+      decoupled. Alpha/gradient does the dissolving into slate;
+      width only eases gently (29 -> ~18px half-width at the very
+      edge, where alpha is already 0) instead of pinching to a
+      point — no balloon-animal tip, mobile or desktop. */
+   const halfAt=x=>{const t=clamp((Math.abs(x-g.cx)-g.roadFadeDist*.46)/(g.roadFadeDist*.54),0,1);
+     return 29*(1-.38*smooth(t))};
+   const step=2;
+   for(let x=0;x<g.W;x+=step){
+     const f=fadeAt(g,x+step/2);if(f<=0)continue;
+     const h1=halfAt(x),h2=halfAt(x+step);
+     const y1=arcY(g,x),y2=arcY(g,x+step);
+     /* v7.30 feathered long edges: two wider, fainter passes
+        under the band so its top/bottom boundaries melt into
+        the slate instead of ending on a hard line */
+     for(const[pad,a]of[[11,.10],[5.5,.17]]){
+       c.fillStyle=`rgba(38,31,24,${a*Math.pow(f,1.2)})`;
+       c.beginPath();c.moveTo(x,y1-h1-pad);c.lineTo(x+step,y2-h2-pad);
+       c.lineTo(x+step,y2+h2+pad);c.lineTo(x,y1+h1+pad);
+       c.closePath();c.fill();}
+     c.fillStyle=`rgba(38,31,24,${.92*Math.pow(f,1.2)})`;
+     c.beginPath();c.moveTo(x,y1-h1);c.lineTo(x+step,y2-h2);
+     c.lineTo(x+step,y2+h2);c.lineTo(x,y1+h1);
+     c.closePath();c.fill();
+     /* edge lines follow the arc, softer now (v7.30) */
+     c.strokeStyle=`rgba(201,161,92,${.20*Math.pow(f,1.2)})`;
+     c.lineWidth=.5+.7*f;
+     c.beginPath();c.moveTo(x,y1-h1);c.lineTo(x+step,y2-h2);c.stroke();
+     c.beginPath();c.moveTo(x,y1+h1);c.lineTo(x+step,y2+h2);c.stroke();
+   }
+   /* dashes: SAME equation/speed as markers — worldX - scrollLeft,
+      period spacing/3, phase offset HALF a period from card centers,
+      so every marker sits BETWEEN dashes (no Saturn/one-wheel look)
+      and drift is impossible */
+   const period=g.spacing/3;
+   const base=cards[0].offsetLeft+cards[0].offsetWidth/2-tl.scrollLeft+period/2;
+   const n0=Math.floor((0-base)/period),n1=Math.ceil((g.W-base)/period);
+   c.lineCap="round";
+   for(let n=n0;n<=n1;n++){
+     const x=base+n*period,f=fadeAt(g,x);if(f<=0)continue;
+     /* v7.29: dash is a polyline sampled ON the arc curve, so it
+        bends with the road instead of a rigid straight tangent.
+        Length eases gently with fade (no sudden shrink). */
+     const len=13+13*f;
+     c.strokeStyle=`rgba(243,239,230,${.72*Math.pow(f,.8)})`;
+     c.lineWidth=2.2+2.2*f;
+     c.beginPath();
+     const seg=Math.max(4,Math.round(len/3));
+     for(let k=0;k<=seg;k++){
+       const px=x-len+(2*len*k/seg),py=arcY(g,px);
+       if(k===0)c.moveTo(px,py);else c.lineTo(px,py);
+     }
+     c.stroke();
+   }
+   /* TRUE gradient fade into slate (v7.30, gentler + sooner):
+      multi-stop destination-out mask on the boxes' distance
+      scale dissolves road+dashes+edges fully before the stage
+      edges, smoothstepped so there is no visible start/end
+      of the fade — no hard or jagged road ends anywhere. */
+   const fadeStart=g.roadFadeDist*.46, fadeEnd=g.roadFadeDist;
+   const grad=c.createLinearGradient(0,0,g.W,0);
+   const stop=(x,a)=>grad.addColorStop(Math.max(0,Math.min(1,x/g.W)),`rgba(0,0,0,${a})`);
+   stop(0,1);stop(g.cx-fadeEnd,1);
+   /* erase amount follows smoothstep: 0 -> .16 -> .5 -> .84 -> 1 */
+   for(const[t,a]of[[.75,.84],[.5,.5],[.25,.16],[0,0]])
+     stop(g.cx-fadeStart-(fadeEnd-fadeStart)*t,a);
+   stop(g.cx+fadeStart,0);
+   for(const[t,a]of[[.25,.16],[.5,.5],[.75,.84]])
+     stop(g.cx+fadeStart+(fadeEnd-fadeStart)*t,a);
+   stop(g.cx+fadeEnd,1);stop(g.W,1);
+   c.globalCompositeOperation="destination-out";
+   c.fillStyle=grad;c.fillRect(0,0,g.W,g.H);
+   /* vertical dissolve: as the arc descends toward the stage
+      bottom it melts out instead of being sliced by the stage
+      edge (the hard diagonal cut in Logan's screenshot) */
+   const vgrad=c.createLinearGradient(0,g.H-190,0,g.H-14);
+   vgrad.addColorStop(0,"rgba(0,0,0,0)");
+   vgrad.addColorStop(.55,"rgba(0,0,0,.45)");
+   vgrad.addColorStop(1,"rgba(0,0,0,1)");
+   c.fillStyle=vgrad;c.fillRect(0,g.H-190,g.W,190);
+   c.globalCompositeOperation="source-over";
+ }
+ function syncOverlay(g,rects){
+   const sr=stage.getBoundingClientRect();
+   /* v7.29 perfectly centered: dot center = exact stage center /
+      arc crest — the same point a snapped marker's center lands
+      on (translate(-50%,-50%) in CSS, no margin rounding) */
+   /* v7.31: when a marker is snapped (within 3px of center),
+      align the dot to that marker's exact center. Mobile card
+      widths/scroll positions are fractional, so the fixed stage
+      center could sit a visible hair off the marker ring; this
+      keeps dot-inside-ring perfectly concentric where it counts,
+      and it returns to exact center as soon as you navigate. */
+   let dotX=g.cx,dotY=g.crest,bd=3;
+   cards.forEach(card=>{const mx=card.offsetLeft+card.offsetWidth/2-tl.scrollLeft;
+     if(Math.abs(mx-g.cx)<bd){bd=Math.abs(mx-g.cx);dotX=mx;dotY=arcY(g,mx);}});
+   dot.style.left=dotX+"px";dot.style.top=dotY+"px";
+   cards.forEach((card,i)=>{
+     const x=card.offsetLeft+card.offsetWidth/2-tl.scrollLeft;
+     const y=arcY(g,x),f=fadeMarker(g,x,y);
+     const m=markers[i],s=stems[i];
+     m.style.left=x+"px";m.style.top=y+"px";m.style.opacity=f;
+     m.style.visibility=f<.01?"hidden":"visible";
+     m.style.transform=`translate(-50%,-50%) scale(${.72+.28*f})`;
+     /* stem: box bottom edge -> marker top; starts 2px under the
+        bottom edge (card z2 paints over stem z1) so it visibly
+        CONNECTS to the box perimeter with no hairline gap, and
+        never pokes into/over the box face */
+     const bottom=rects[i].bottom-sr.top;
+     const top=Math.min(bottom-2,y-13);
+     s.style.left=x+"px";s.style.top=top+"px";
+     s.style.height=Math.max(0,y-13-top)+"px";s.style.opacity=f*.9;
+     s.style.visibility=f<.01?"hidden":"visible";
+   });
+ }
  function update(){
   const mid=tl.scrollLeft+tl.clientWidth/2;
   cards.forEach(c=>{
    const d=(c.offsetLeft+c.offsetWidth/2-mid)/c.offsetWidth;
    const ad=Math.min(Math.abs(d),3);
+   /* v7.27 depth, verbatim: rotateY + uniform scale.
+      CONCEPT2: symmetric arc elevation y (both sides equal —
+      no helix asymmetry) + translateZ depth + sooner fade */
    const scale=1.10-ad*.11, rot=Math.max(-38,Math.min(38,d*-24));
-   const op=Math.max(.12,1-ad*.34), y=ad*ad*7;
-   c.style.setProperty("--cf",`rotateY(${rot}deg) scale(${scale}) translateY(${y}px)`);
+   const op=clamp(1-Math.max(0,ad-1.12)*.78,0,1);
+   const y=Math.min(118,ad*ad*30);
+   c.style.setProperty("--cf",`rotateY(${rot}deg) translateZ(${-ad*64}px) scale(${scale}) translateY(${y}px)`);
    c.style.transform=c.style.getPropertyValue("--cf");
    c.style.opacity=op; c.style.zIndex=String(20-Math.round(ad*4));
+   c.style.pointerEvents=op<.04?"none":"auto";
   });
   const ratio=Math.min(1,tl.clientWidth/tl.scrollWidth);
   const w=Math.max(36,bar.clientWidth*ratio);
@@ -1723,14 +2370,18 @@ if(reduced||!("IntersectionObserver"in window)){
   const x=max>0?(bar.clientWidth-w)*tl.scrollLeft/max:0;
   thumb.style.transform=`translate(${x}px,-50%)`;
   bar.setAttribute("aria-valuenow",String(max>0?Math.round(100*tl.scrollLeft/max):0));
-  /* hover click exactly when a box CENTER crosses the display
-     center (not its edge / nearest-change midpoint; user-driven
-     only, never during snap or initial centering) */
-  if(prevMid!==null&&userRoad&&!snapAnim){
+  /* v7.31: no pass click while the detail overlay is open, and
+     userRoad is only set by a real drag/scroll (see pointerdown)
+     — a tap that opens a box must play ONLY the project-open
+     sound, not a pass/snap click underneath it. */
+  if(prevMid!==null&&userRoad&&!snapAnim&&!document.querySelector("#rm-overlay.open")){
    cards.forEach(c=>{const cc=c.offsetLeft+c.offsetWidth/2;
      if((prevMid<cc&&mid>=cc)||(prevMid>cc&&mid<=cc)){
        Snd.evClip("roadmapPass");crossedCard=c;crossedAt=performance.now();}});}
   prevMid=mid;
+  /* CONCEPT2 ADD: road + markers from the same scrollLeft */
+  const g=geom(),rects=cards.map(c=>c.getBoundingClientRect());
+  drawRoad(g);syncOverlay(g,rects);
  }
  function cancelSnap(){if(snapAnim)cancelAnimationFrame(snapAnim);snapAnim=null;clearTimeout(snapTimer);}
  function snap(){
@@ -1739,10 +2390,8 @@ if(reduced||!("IntersectionObserver"in window)){
   let best=cards[0],bd=1e9;
   cards.forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c;}});
   const from=tl.scrollLeft,to=centerOf(best),dist=to-from;
-  /* snap-settle click (same hover click): fires when the box center
-     touches/settles on the middle — unless that same box just
-     clicked crossing the center, so it never double-fires. */
-  const snapClick=userRoad&&!(best===crossedCard&&performance.now()-crossedAt<1500);
+  const snapClick=userRoad&&Math.abs(dist)>10&&!document.querySelector("#rm-overlay.open")
+    &&!(best===crossedCard&&performance.now()-crossedAt<1500);
   if(Math.abs(dist)<1||reduced){tl.scrollLeft=to;update();
    if(snapClick)Snd.evClip("roadmapSnap");
    userRoad=false;return;}
@@ -1758,26 +2407,35 @@ if(reduced||!("IntersectionObserver"in window)){
  let tick=false;
  tl.addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false})}},{passive:true});
  addEventListener("resize",update);
-  /* drag cards: mouse/pen = custom drag; touch = NATIVE finger
-     scroll (pointer capture fought momentum = finicky snap), then
-     fluid snap once scrolling goes quiet after release. */
-  let sx=0,sl=0,touchScroll=false,touchTimer=null;
-  tl.addEventListener("pointerdown",e=>{userRoad=true;
+  let sx=0,sl=0,touchScroll=false,touchTimer=null,downX=0,downCard=null,moved=0,downScroll=0;
+  tl.addEventListener("pointerdown",e=>{downX=e.clientX;moved=0;downScroll=tl.scrollLeft;
+   /* v7.31: do NOT set userRoad here — a tap-to-open is not
+      navigation. It is set once movement passes 6px. */
+   downCard=e.target.closest(".stop");
    if(e.pointerType==="touch"){touchScroll=true;cancelSnap();
     clearTimeout(touchTimer);return;}
    dragging=true;cancelSnap();sx=e.clientX;sl=tl.scrollLeft;
    tl.classList.add("dragging");tl.setPointerCapture(e.pointerId);});
-  tl.addEventListener("pointermove",e=>{if(dragging)tl.scrollLeft=sl-(e.clientX-sx);});
+  tl.addEventListener("pointermove",e=>{moved=Math.max(moved,Math.abs(e.clientX-downX));
+   if(moved>6)userRoad=true;
+   if(dragging)tl.scrollLeft=sl-(e.clientX-sx);});
   const endDrag=e=>{if(e.pointerType==="touch"){
      clearTimeout(touchTimer);
+     /* v7.31: tap (no real travel) opens the box — no snap, no
+        snap/pass click. Only a genuine swipe snaps. */
+     if(moved<=6&&Math.abs(tl.scrollLeft-downScroll)<=6){
+       touchScroll=false;userRoad=false;return;}
      touchTimer=setTimeout(()=>{touchScroll=false;snap();},200);return;}
-   if(!dragging)return;dragging=false;tl.classList.remove("dragging");snap();};
+   if(!dragging)return;dragging=false;tl.classList.remove("dragging");
+   if(moved<=6){userRoad=false;return;} /* click-to-open, silent */
+   snap();};
   tl.addEventListener("pointerup",endDrag);tl.addEventListener("pointercancel",endDrag);
   tl.addEventListener("scroll",()=>{if(!touchScroll)return;
+   if(Math.abs(tl.scrollLeft-downScroll)>6)userRoad=true;
    clearTimeout(touchTimer);
-   touchTimer=setTimeout(()=>{touchScroll=false;snap();},180);},{passive:true});
+   touchTimer=setTimeout(()=>{touchScroll=false;
+       if(userRoad)snap();},180);},{passive:true});
  tl.addEventListener("wheel",()=>{userRoad=true;cancelSnap();queueSnap();},{passive:true});
- /* drag golden scrollbar thumb / click track */
  function barTo(clientX,animate){
   const r=bar.getBoundingClientRect(),w=thumb.offsetWidth;
   const frac=Math.max(0,Math.min(1,(clientX-r.left-w/2)/Math.max(1,r.width-w)));
@@ -1801,6 +2459,22 @@ if(reduced||!("IntersectionObserver"in window)){
   if(e.key==="ArrowRight")t=Math.min(max,tl.scrollLeft+tl.clientWidth*.5);
   if(e.key==="ArrowLeft")t=Math.max(0,tl.scrollLeft-tl.clientWidth*.5);
   if(t!==null){e.preventDefault();userRoad=true;cancelSnap();tl.scrollLeft=t;update();snap();}});
+ /* CONCEPT2 ADD: prev/next + keyboard + clickable detail */
+ const nearest=()=>{const mid=tl.scrollLeft+tl.clientWidth/2;let bi=0,bd=1e9;
+   cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;bi=i}});return bi};
+ const goTo=i=>{i=clamp(i,0,cards.length-1);userRoad=true;cancelSnap();
+   const from=tl.scrollLeft,to=centerOf(cards[i]),t0=performance.now(),dur=reduced?0:520;
+   if(!dur){tl.scrollLeft=to;update();Snd.evClip("roadmapSnap");return;}
+   const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);
+     tl.scrollLeft=from+(to-from)*e;update();
+     snapAnim=p<1?requestAnimationFrame(step):null;
+     if(p>=1){Snd.evClip("roadmapSnap");userRoad=false;}};
+   snapAnim=requestAnimationFrame(step);};
+ $("#road-prev").addEventListener("click",()=>goTo(nearest()-1));
+ $("#road-next").addEventListener("click",()=>goTo(nearest()+1));
+ tl.addEventListener("keydown",e=>{
+   if(e.key==="ArrowRight"){e.preventDefault();goTo(nearest()+1);}
+   if(e.key==="ArrowLeft"){e.preventDefault();goTo(nearest()-1);}});
  requestAnimationFrame(()=>{const cur=tl.querySelector(".stop.current");
   if(cur)tl.scrollLeft=centerOf(cur);update();});
  update();
